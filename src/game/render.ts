@@ -1,5 +1,5 @@
 // Draws the game state on a canvas. Holds only visual state (camera, sparks, lightning).
-import { L, RIM_Z, mulberry, type Game, type GameEvent, type Player } from "./sim";
+import { L, RIM_Z, hoopOf, shotTimingZones, mulberry, type Game, type GameEvent, type Player } from "./sim";
 import { INK, M, SH, SW, makeBall, makeCourt, makePlayerSprites, rotateCourt } from "./sprites";
 
 
@@ -240,13 +240,29 @@ export class Renderer {
       px(X - 2, Y - 1, 5, 1, "#ffd84a");
       px(X - 1, Y, 3, 1, "#ffd84a");
       if (me.charge >= 0) {
-        const bw = 26;
-        const bx = X - bw / 2;
-        const byy = Y - 14;
-        px(bx - 1, byy - 1, bw + 2, 6, INK);
-        px(bx, byy, bw, 4, "#3a3550");
-        px(bx + Math.round(bw * 0.74), byy, Math.round(bw * 0.12), 4, "#49d16b");
-        px(bx + Math.round(bw * Math.min(1, me.charge)) - 1, byy - 1, 2, 6, "#ffffff");
+        const meterW = 8;
+        const meterH = 38;
+        const bx = X + 12;
+        const byy = Y - 18;
+        const hoop = hoopOf(me.team);
+        const distance = Math.hypot(me.x - hoop.x, me.y - hoop.y);
+        const zones = shotTimingZones(distance);
+        const meterY = (value: number) => byy + meterH - Math.round(Math.max(0, Math.min(1, value)) * meterH);
+        // Dark frame, red miss zones, yellow edge zones, and the shrinking green sweet spot.
+        px(bx - 2, byy - 2, meterW + 4, meterH + 4, INK);
+        px(bx, byy, meterW, meterH, "#ef3340");
+        const yellowBottom = meterY(zones.yellowStart);
+        const greenBottom = meterY(zones.greenStart);
+        const greenTop = meterY(zones.greenEnd);
+        const yellowTop = meterY(zones.yellowEnd);
+        px(bx, yellowBottom, meterW, byy + meterH - yellowBottom, "#ffd43b");
+        if (greenBottom > greenTop) px(bx, greenTop, meterW, greenBottom - greenTop, "#39dc68");
+        px(bx, yellowTop, meterW, byy + meterH - yellowTop, "#ef3340");
+        px(bx, yellowTop, meterW, Math.max(1, meterY(zones.yellowEnd - 0.025) - yellowTop), "#ffd43b");
+        // The moving white tick shows the current charge rising from the bottom.
+        const markerY = meterY(me.charge);
+        px(bx - 2, markerY - 1, meterW + 4, 3, "#ffffff");
+        px(bx - 1, markerY, meterW + 2, 1, "#273044");
       }
     }
     const hint = g.players[g.passHint];
