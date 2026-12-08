@@ -2,8 +2,9 @@
 import { CORNER, HOOP_X, KEY_LEN, KEY_W, L, R3, W, mulberry } from "./sim";
 
 export const INK = "#1b1524";
-export const SW = 20; // sprite width
-export const SH = 32; // sprite height
+export const SW = 20; // logical sprite width in world pixels
+export const SH = 32; // logical sprite height in world pixels
+const PIXEL_SCALE = 2; // twice the native pixel resolution for finer character art
 export const M = 48; // asphalt margin around the court
 
 interface Look {
@@ -35,10 +36,18 @@ const TEAM = [
 type Grid = (string | null)[][];
 
 function buildGrid(look: Look, team: number, frame: number, backView: boolean): Grid {
-  const g: Grid = Array.from({ length: SH }, () => Array<string | null>(SW).fill(null));
+  const g: Grid = Array.from({ length: SH * PIXEL_SCALE }, () => Array<string | null>(SW * PIXEL_SCALE).fill(null));
   const set = (x: number, y: number, c: string | null) => {
-    const row = g[y];
-    if (row && x >= 0 && x < SW) row[x] = c;
+    const sx = x * PIXEL_SCALE;
+    const sy = y * PIXEL_SCALE;
+    for (let oy = 0; oy < PIXEL_SCALE; oy++) {
+      const row = g[sy + oy];
+      if (!row) continue;
+      for (let ox = 0; ox < PIXEL_SCALE; ox++) {
+        const px = sx + ox;
+        if (px >= 0 && px < SW * PIXEL_SCALE) row[px] = c;
+      }
+    }
   };
   const rect = (x0: number, y0: number, x1: number, y1: number, c: string) => {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c);
@@ -217,8 +226,8 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
 
   // outline
   const out: Grid = g.map((r) => r.slice());
-  for (let y = 0; y < SH; y++) {
-    for (let x = 0; x < SW; x++) {
+  for (let y = 0; y < SH * PIXEL_SCALE; y++) {
+    for (let x = 0; x < SW * PIXEL_SCALE; x++) {
       if (g[y]?.[x]) continue;
       if (g[y]?.[x - 1] || g[y]?.[x + 1] || g[y - 1]?.[x] || g[y + 1]?.[x]) {
         const row = out[y];
@@ -231,14 +240,14 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
 
 function gridToCanvas(g: Grid, flip: boolean): HTMLCanvasElement {
   const c = document.createElement("canvas");
-  c.width = SW;
-  c.height = SH;
+  c.width = SW * PIXEL_SCALE;
+  c.height = SH * PIXEL_SCALE;
   const ctx = c.getContext("2d")!;
   g.forEach((row, y) =>
     row.forEach((col, x) => {
       if (!col) return;
       ctx.fillStyle = col;
-      ctx.fillRect(flip ? SW - 1 - x : x, y, 1, 1);
+      ctx.fillRect(flip ? SW * PIXEL_SCALE - 1 - x : x, y, 1, 1);
     }),
   );
   return c;
