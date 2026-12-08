@@ -61,8 +61,8 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   const main = teamColor.main;
   const dark = teamColor.dark;
   const trim = kitAccent;
-  const run = frame === 1 || frame === 2;
-  const bob = run ? -1 : 0;
+  const run = frame >= 1 && frame <= 4;
+  const bob = run ? (frame === 1 || frame === 4 ? -1 : 0) : 0;
   const shoe = "#fff4df";
   const sole = "#b9c5d5";
 
@@ -80,6 +80,19 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     rect(4, 28, 9, 29, shoe);
     rect(11, 22, 14, 27, skinD);
     rect(11, 28, 15, 29, shoe);
+  } else if (frame === 3) {
+    rect(5, 22, 8, 26, skinD);
+    rect(4, 26, 8, 28, skin);
+    rect(3, 28, 8, 29, shoe);
+    rect(12, 22, 15, 26, skin);
+    rect(13, 26, 17, 28, skinD);
+    rect(14, 28, 18, 29, shoe);
+  } else if (frame === 4) {
+    rect(7, 22, 10, 27, skin);
+    rect(7, 27, 11, 29, shoe);
+    rect(10, 22, 13, 25, skinD);
+    rect(11, 25, 15, 27, skin);
+    rect(13, 27, 17, 29, shoe);
   } else {
     rect(6, 22 + bob, 9, 27 + bob, skinD);
     rect(11, 22 + bob, 14, 27 + bob, skin);
@@ -97,7 +110,7 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   rect(9, 22 + bob, 11, 23 + bob, dark);
 
   // Arms sit outside the jersey to make a readable, broad-shouldered silhouette.
-  if (frame === 3) {
+  if (frame === 5) {
     rect(2, 8, 4, 16, skinD);
     rect(2, 6, 4, 10, skin);
     rect(15, 6, 17, 10, skin);
@@ -109,11 +122,16 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     rect(3, 17 + bob, 5, 20 + bob, skin);
     rect(15, 13 + bob, 17, 17 + bob, skin);
     rect(16, 16 + bob, 18, 19 + bob, skinD);
-  } else if (frame === 2) {
+  } else if (frame === 2 || frame === 4) {
     rect(2, 13 + bob, 4, 17 + bob, skin);
     rect(1, 16 + bob, 4, 20 + bob, skinD);
     rect(15, 14 + bob, 17, 19 + bob, skinD);
     rect(14, 18 + bob, 17, 20 + bob, skin);
+  } else if (frame === 3) {
+    rect(1, 13, 3, 18, skinD);
+    rect(2, 17, 5, 20, skin);
+    rect(16, 13, 18, 18, skin);
+    rect(15, 17, 17, 20, skinD);
   } else {
     rect(2, 14, 4, 20, skinD);
     rect(3, 16, 5, 20, skin);
@@ -239,11 +257,11 @@ function gridToCanvas(g: Grid, flip: boolean): HTMLCanvasElement {
   return c;
 }
 
-/** Sprite index: frame (0 idle, 1-2 run, 3 arms up) * 4 + back * 2 + flip. */
+/** Sprite index: frame (0 idle, 1-4 run cycle, 5 shooting) * 4 + back * 2 + flip. */
 export function makePlayerSprites(id: number, team: number): HTMLCanvasElement[] {
   const look = LOOKS[id % LOOKS.length]!;
   const out: HTMLCanvasElement[] = [];
-  for (let frame = 0; frame < 4; frame++) {
+  for (let frame = 0; frame < 6; frame++) {
     for (let b = 0; b < 2; b++) {
       const grid = buildGrid(look, team, frame, b === 1);
       out.push(gridToCanvas(grid, false), gridToCanvas(grid, true));
