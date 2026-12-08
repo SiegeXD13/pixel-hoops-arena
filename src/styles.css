@@ -235,3 +235,25 @@ body {
 .banner-anim {
   animation: banner-in 1.7s steps(14) forwards;
 }
+
+
+/* Extra arcade polish */
+.menu-play {
+  position: relative;
+  isolation: isolate;
+  animation: menu-pulse 2.2s steps(2, end) infinite;
+}
+.menu-play:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+@keyframes menu-pulse {
+  0%, 88%, 100% { box-shadow: inset 0 -5px 0 color-mix(in oklab, var(--ink) 30%, transparent), inset 0 3px 0 color-mix(in oklab, white 30%, transparent), 0 5px 0 var(--ink), 0 0 0 0 color-mix(in oklab, var(--gold) 0%, transparent); }
+  92% { box-shadow: inset 0 -5px 0 color-mix(in oklab, var(--ink) 30%, transparent), inset 0 3px 0 color-mix(in oklab, white 30%, transparent), 0 5px 0 var(--ink), 0 0 18px 3px color-mix(in oklab, var(--gold) 45%, transparent); }
+}
+.pixel-btn:hover:not(:active):not([data-down="true"]) {
+  filter: brightness(1.08);
+}
+canvas {
+  image-rendering: pixelated;
+}
