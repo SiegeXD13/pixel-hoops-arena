@@ -313,41 +313,58 @@ export function makeCourt(): HTMLCanvasElement {
   }
   ctx.putImageData(img, 0, 0);
 
-  // Neon-lit indoor arena surrounding a polished hardwood court.
-  ctx.fillStyle = "#080d20";
+  // A packed, multi-tier indoor arena with deep shadows and bright team lighting.
+  ctx.fillStyle = "#070b18";
   ctx.fillRect(0, 0, cw, ch);
-  for (let row = 0; row < 7; row++) {
-    const y = 8 + row * 5;
-    ctx.fillStyle = row % 2 ? "#111d3a" : "#182746";
-    ctx.fillRect(5, y, cw - 10, 3);
-    for (let seat = 0; seat < 74; seat++) {
-      const x = 10 + seat * 8.7;
-      ctx.fillStyle = seat % 2 ? "#174a91" : "#a51f45";
-      ctx.fillRect(Math.round(x), y, 4, 2);
+  const drawStand = (baseY: number, direction: number) => {
+    for (let row = 0; row < 9; row++) {
+      const y = baseY + direction * row * 4;
+      ctx.fillStyle = row % 2 ? "#111a32" : "#1a2948";
+      ctx.fillRect(7, y, cw - 14, 4);
+      ctx.fillStyle = "#344563";
+      ctx.fillRect(7, y + (direction > 0 ? 3 : 0), cw - 14, 1);
+      for (let seat = 0; seat < 112; seat++) {
+        const x = 12 + seat * 5.7;
+        const hue = (seat * 7 + row * 13) % 5;
+        ctx.fillStyle = hue === 0 ? "#e83c62" : hue === 1 ? "#2778d8" : hue === 2 ? "#d5d9e8" : hue === 3 ? "#8056ad" : "#263b60";
+        ctx.fillRect(Math.round(x), y + (row % 2), 3, 2);
+        if ((seat + row) % 11 === 0) {
+          ctx.fillStyle = "#fff0bd";
+          ctx.fillRect(Math.round(x) + 1, y + 1, 1, 1);
+        }
+      }
     }
+    ctx.fillStyle = "#050914";
+    ctx.fillRect(5, baseY + direction * 37, cw - 10, 3);
+  };
+  drawStand(5, 1);
+  drawStand(ch - 41, -1);
+  // Roof trusses and overhead spotlights.
+  for (let i = 0; i < 13; i++) {
+    const x = 22 + i * ((cw - 44) / 12);
+    ctx.fillStyle = "#293650";
+    ctx.fillRect(Math.round(x), 2, 2, 3);
+    ctx.fillStyle = i % 2 ? "#7dc8ff" : "#ff6681";
+    ctx.fillRect(Math.round(x) - 1, 7, 4, 2);
+    ctx.fillStyle = "rgba(255,255,255,0.07)";
+    ctx.fillRect(Math.round(x) - 5, 10, 12, 22);
+    ctx.fillRect(Math.round(x) - 8, ch - 31, 16, 20);
   }
-  for (let row = 0; row < 7; row++) {
-    const y = ch - 43 + row * 5;
-    ctx.fillStyle = row % 2 ? "#111d3a" : "#182746";
-    ctx.fillRect(5, y, cw - 10, 3);
-    for (let seat = 0; seat < 74; seat++) {
-      const x = 10 + seat * 8.7;
-      ctx.fillStyle = seat % 2 ? "#174a91" : "#a51f45";
-      ctx.fillRect(Math.round(x), y, 4, 2);
-    }
-  }
-  // Red and blue LED strips frame the arena.
+  // Team-coloured LED ribbons and a dark broadcast fascia.
+  ctx.fillStyle = "#030712";
+  ctx.fillRect(0, 39, cw, 5);
+  ctx.fillRect(0, ch - 44, cw, 5);
   ctx.fillStyle = "#ff3158";
-  ctx.fillRect(4, 48, 5, ch - 96);
-  ctx.fillRect(4, 44, cw - 8, 2);
-  ctx.fillRect(4, ch - 46, cw - 8, 2);
+  ctx.fillRect(4, 46, 4, ch - 92);
+  ctx.fillRect(0, 40, cw / 2, 2);
   ctx.fillStyle = "#287dff";
-  ctx.fillRect(cw - 9, 48, 5, ch - 96);
-  for (let i = 0; i < 18; i++) {
-    const x = 18 + i * 35;
-    ctx.fillStyle = i % 2 ? "#2e8bff" : "#ff365d";
-    ctx.fillRect(x, 35, 3, 5);
-    ctx.fillRect(x, ch - 40, 3, 5);
+  ctx.fillRect(cw - 8, 46, 4, ch - 92);
+  ctx.fillRect(cw / 2, ch - 42, cw / 2, 2);
+  for (let i = 0; i < 24; i++) {
+    const x = 14 + i * ((cw - 28) / 23);
+    ctx.fillStyle = i % 2 ? "#49a8ff" : "#ff496d";
+    ctx.fillRect(Math.round(x), 35, 3, 4);
+    ctx.fillRect(Math.round(x), ch - 39, 3, 4);
   }
 
   // Warm maple floor with alternating plank tones and crisp dark edging.
