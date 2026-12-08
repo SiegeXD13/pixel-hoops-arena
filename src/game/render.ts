@@ -195,7 +195,18 @@ export class Renderer {
       const img = this.sprites[p.id]?.[frame * 4 + (backView ? 2 : 0) + (this.flips[p.id] ? 1 : 0)];
       if (!img) continue;
       if (p.stun > 0 && Math.floor(this.time * 20) % 2) ctx.globalAlpha = 0.5;
-      ctx.drawImage(img, (Math.round(mx) - (SW * SPRITE_PIXEL_SIZE) / 2 - cx) * s, (Math.round(my - p.z) - SH * SPRITE_PIXEL_SIZE + 4 - cy) * s, SW * SPRITE_PIXEL_SIZE * s, SH * SPRITE_PIXEL_SIZE * s);
+      // Tiny idle bounce and stronger running bounce keep the pixel sprites lively.
+      const bodyBob = moving
+        ? Math.sin(p.run * 2.8) * 1.35
+        : Math.sin(this.time * 3.2 + p.id * 0.7) * 0.55;
+      const spriteTop = Math.round(my - p.z + bodyBob) - SH * SPRITE_PIXEL_SIZE + 4;
+      ctx.drawImage(
+        img,
+        (Math.round(mx) - (SW * SPRITE_PIXEL_SIZE) / 2 - cx) * s,
+        (spriteTop - cy) * s,
+        SW * SPRITE_PIXEL_SIZE * s,
+        SH * SPRITE_PIXEL_SIZE * s,
+      );
       ctx.globalAlpha = 1;
     }
 
