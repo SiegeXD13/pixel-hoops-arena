@@ -30,6 +30,7 @@ export class Renderer {
   private bolts: { x: number; y: number; t: number }[] = [];
   private shake = 0;
   private flash = 0;
+  private hoopPulse = 0;
   private camx = 0;
   private camy = 0;
   private camSet = false;
@@ -64,6 +65,7 @@ export class Renderer {
       this.bolts.push({ x: e.x, y: e.y, t: 0.7 });
       this.shake = 5;
       this.flash = 0.35;
+      this.hoopPulse = 1;
     } else if (e.pts === 3) this.shake = 2;
   }
 
@@ -92,6 +94,7 @@ export class Renderer {
     this.camy += (ty - this.camy) * k;
     this.shake = Math.max(0, this.shake - dt * 12);
     this.flash = Math.max(0, this.flash - dt * 1.2);
+    this.hoopPulse = Math.max(0, this.hoopPulse - dt * 2.4);
     const cx = Math.round(this.camx + (Math.random() - 0.5) * this.shake);
     const cy = Math.round(this.camy + (Math.random() - 0.5) * this.shake);
 
@@ -108,7 +111,7 @@ export class Renderer {
     for (const team of [0, 1] as const) {
       const hoop = hoopOf(team);
       const [hx, hy] = map(hoop.x, hoop.y);
-      const sway = Math.sin(this.time * 7 + team * Math.PI) * 1.2;
+      const sway = Math.sin(this.time * 7 + team * Math.PI) * 1.2 + Math.sin(this.time * 19) * this.hoopPulse * 2.5;
       const glint = Math.sin(this.time * 3.2 + team) > 0.35 ? "#ffd09a" : "#ff9a50";
       px(Math.round(hx) - 5, Math.round(hy) - 1, 10, 1, glint);
       for (let strand = -2; strand <= 2; strand++) {
