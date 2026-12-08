@@ -17,7 +17,7 @@ interface Spark {
 }
 
 const FONT = '"Press Start 2P", monospace';
-const SPRITE_PIXEL_SIZE = 1.4; // smaller characters fit the court while retaining crisp pixel art
+const SPRITE_PIXEL_SIZE = 1.25; // slimmer, less blocky characters at court scale
 
 export class Renderer {
   private court = makeCourt();
@@ -191,13 +191,13 @@ export class Renderer {
       if (Math.abs(sdx) > 0.25) this.flips[p.id] = sdx < 0;
       const backView = sdy < -0.5;
       const moving = Math.hypot(p.vx, p.vy) > 14;
-      const frame = p.charge >= 0 || p.dunk > 0 || p.z > 3 ? 3 : moving ? 1 + (Math.floor(p.run) % 2) : 0;
+      const frame = p.charge >= 0 || p.dunk > 0 || p.z > 3 ? 5 : moving ? 1 + (Math.floor(this.time * 9 + p.id * 0.7) % 4) : 0;
       const img = this.sprites[p.id]?.[frame * 4 + (backView ? 2 : 0) + (this.flips[p.id] ? 1 : 0)];
       if (!img) continue;
       if (p.stun > 0 && Math.floor(this.time * 20) % 2) ctx.globalAlpha = 0.5;
       // Tiny idle bounce and stronger running bounce keep the pixel sprites lively.
       const bodyBob = moving
-        ? Math.sin(p.run * 2.8) * 1.35
+        ? Math.sin(this.time * 18 + p.id * Math.PI) * 1.1
         : Math.sin(this.time * 3.2 + p.id * 0.7) * 0.55;
       const spriteTop = Math.round(my - p.z + bodyBob) - SH * SPRITE_PIXEL_SIZE + 4;
       ctx.drawImage(
