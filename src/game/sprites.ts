@@ -383,15 +383,39 @@ export function makeCourt(): HTMLCanvasElement {
     arc(mir, KEY_LEN, mid, 28, -Math.PI / 2, Math.PI / 2);
     arc(mir, KEY_LEN, mid, 28, Math.PI / 2, (3 * Math.PI) / 2, LINE, true);
     arc(mir, HOOP_X, mid, 22, -Math.PI / 2, Math.PI / 2);
-    // hoop: pole, backboard, rim, net
-    R(mir, -30, mid - 2, HOOP_X - 9 + 30, 4, "#1f2126", 0);
-    R(mir, HOOP_X - 10, mid - 17, 3, 34, "#ecebf2", 0);
-    R(mir, HOOP_X - 10, mid - 17, 1, 34, "#b9b6c6", 0);
-    R(mir, HOOP_X - 7, mid - 1, 2, 2, "#f0642c", 0);
-    for (let dy = -4; dy <= 4; dy++)
-      for (let dx = -4; dx <= 4; dx++)
-        if (dx * dx + dy * dy < 22 && (dx + dy) % 2 === 0) R(mir, HOOP_X + dx, mid + dy, 1, 1, "rgba(255,255,255,0.8)", 0);
-    arc(mir, HOOP_X, mid, 6, 0, Math.PI * 2, "#f0642c");
+    // Angled 3D hoop assembly: floor-mounted support, depth-shaded backboard,
+    // elliptical rim and a tapered net so the hoop reads as a real structure.
+    R(mir, -32, mid + 5, HOOP_X - 13 + 32, 5, "#171923", 0);
+    R(mir, -32, mid + 5, HOOP_X - 13 + 32, 2, "#41434d", 0);
+    // angled braces from the floor support up to the board
+    for (let i = 0; i < HOOP_X + 18; i++) {
+      const x = -24 + i;
+      const y = Math.round(mid + 5 - (i / (HOOP_X + 18)) * 18);
+      R(mir, x, y, 3, 3, "#252832", 0);
+      if (i % 5 === 0) R(mir, x, y - 1, 2, 1, "#555965", 0);
+    }
+    // board has a dark side edge and a bright front face, tilted in perspective
+    R(mir, HOOP_X - 13, mid - 20, 5, 39, "#252832", 0);
+    R(mir, HOOP_X - 16, mid - 22, 3, 39, "#aeb7c5", 0);
+    R(mir, HOOP_X - 16, mid - 22, 1, 36, "#f5f2e9", 0);
+    R(mir, HOOP_X - 15, mid - 19, 1, 30, "#d5d9df", 0);
+    R(mir, HOOP_X - 15, mid - 5, 1, 12, "#f0642c", 0);
+    // rim: far half is darker; near half is bright and slightly wider
+    for (let a = 0; a < Math.PI * 2; a += 0.18) {
+      const x = Math.round(HOOP_X + Math.cos(a) * 8);
+      const y = Math.round(mid + Math.sin(a) * 4);
+      const front = Math.sin(a) > 0;
+      R(mir, x, y, front ? 2 : 1, front ? 2 : 1, front ? "#ff8a43" : "#a94320", 0);
+    }
+    // angled net strands taper down from the rim
+    for (let strand = -3; strand <= 3; strand++) {
+      for (let step = 0; step < 5; step++) {
+        const x = HOOP_X + strand * (1 - step * 0.09);
+        const y = mid + 3 + step * 2;
+        R(mir, Math.round(x + step * 0.15), Math.round(y), 1, 1, step % 2 ? "#d9e0e8" : "#f4f0e5", 0);
+      }
+    }
+    R(mir, HOOP_X - 1, mid + 11, 3, 1, "#aeb7c5", 0);
   }
   R(false, 0, 0, L, 2, LINE);
   R(false, 0, W - 2, L, 2, LINE);
