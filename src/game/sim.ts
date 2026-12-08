@@ -166,17 +166,38 @@ export function isThree(team: Team, x: number, y: number): boolean {
   return Math.hypot(x - h.x, y - h.y) > R3 || Math.abs(y - h.y) > CORNER;
 }
 
-/** Timing quality 0..1 from how full the meter was at release (best at 0.8). */
-export function timingQuality(charge: number): number {
-  return 1 - Math.min(1, Math.abs(charge - 0.8) / 0.4);
+/** Timing windows on the 0..1 charge meter. Windows tighten with distance. */
+export interface ShotTimingZones {
+  greenStart: number;
+  greenEnd: number;
+  yellowStart: number;
+  yellowEnd: number;
+}
+export function shotTimingZones(d: number): ShotTimingZones {
+  const distance = Math.max(0, d);
+  const beyondArc = distance > R3 + 30;
+  const greenHalf = beyondArc ? 0 : Math.max(0.025, 0.16 - distance * 0.00072);
+  const yellowHalf = beyondArc ? 0.025 : Math.max(0.035, 0.105 - distance * 0.00042);
+  const center = 0.78;
+  return {
+    greenStart: center - greenHalf,
+    greenEnd: center + greenHalf,
+    yellowStart: Math.max(0, center - greenHalf - yellowHalf),
+    yellowEnd: Math.min(1, center + greenHalf + yellowHalf),
+  };
 }
 
-export function shotChance(d: number, three: boolean, q: number, contest: number): number {
-  const base =
-    d < 34 ? 0.82 : d < 80 ? 0.6 : !three ? 0.5 : d < 175 ? 0.42 : Math.max(0.04, 0.42 - (d - 175) * 0.004);
-  const timing = q >= PERFECT_Q ? 1.5 : 0.5 + 0.7 * q;
-  const c = contest >= 28 ? 1 : 0.5 + (0.5 * contest) / 28;
-  return Math.min(0.96, base * timing * c);
+/** Kept as a useful continuous timing score for AI shot selection. */
+export function timingQuality(charge: number): number {
+  return 1 - Math.min(1, Math.abs(charge - 0.78) / 0.4);
+}
+
+/** Green is a make, yellow is a 30% make, and red is always a miss. */
+export function shotChance(d: number, _three: boolean, charge: number, _contest: number): number {
+  const zones = shotTimingZones(d);
+  if (zones.greenEnd > zones.greenStart && charge >= zones.greenStart && charge <= zones.greenEnd) return 1;
+  if (charge >= zones.yellowStart && charge <= zones.yellowEnd) return 0.3;
+  return 0;
 }
 
 const HOME_NAMES = ["YOU", "PRINCE_K", "xDUNKERx", "LIL_MAVE", "BIGMIKE77"];
@@ -436,7 +457,7 @@ function contestOf(g: Game, p: Player): number {
 
 function release(g: Game, p: Player) {
   const b = g.ball;
-  const q = timingQuality(p.charge);
+  const charge = p.charge;
   p.charge = -1;
   p.vz = 0;
   if (b.holder !== p.id || b.state !== "held") return;
@@ -449,9 +470,9 @@ function release(g: Game, p: Player) {
     return;
   }
   const three = isThree(p.team, p.x, p.y);
-  b.made = g.rng() < shotChance(d, three, q, contestOf(g, p));
+  b.made = g.rng() < shotChance(d, three, charge, contestOf(g, p));
   b.pts = three ? 3 : 2;
-  b.perfect = q >= PERFECT_Q;
+  b.perfect = shotTimingZones(d).greenEnd > shotTimingZones(d).greenStart && charge >= shotTimingZones(d).greenStart && charge <= shotTimingZones(d).greenEnd;
   b.state = "shot";
   b.holder = -1;
   b.shooter = p.id;
