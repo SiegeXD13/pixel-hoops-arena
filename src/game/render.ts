@@ -17,7 +17,7 @@ interface Spark {
 }
 
 const FONT = '"Press Start 2P", monospace';
-const SPRITE_PIXEL_SIZE = 1.25; // slimmer, less blocky characters at court scale
+const SPRITE_PIXEL_SIZE = 1.1; // slightly smaller players so the court has more breathing room
 
 export class Renderer {
   private court = makeCourt();
