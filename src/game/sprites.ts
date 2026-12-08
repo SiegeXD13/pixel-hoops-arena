@@ -80,6 +80,26 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   } else {
     rect(9, 16 + by, 10, 18 + by, "#ffffff");
   }
+
+  // Extra uniform detail: collar, side piping, jersey number and shorts trim.
+  set(9, 14 + by, "#f5e8ce");
+  set(10, 14 + by, "#f5e8ce");
+  set(7, 16 + by, t.dark);
+  set(7, 19 + by, t.dark);
+  set(12, 16 + by, t.dark);
+  set(12, 19 + by, t.dark);
+  if (!backView) {
+    set(9, 17 + by, "#f5e8ce");
+    set(10, 17 + by, "#f5e8ce");
+    set(8, 22 + by, t.main);
+    set(11, 22 + by, t.main);
+  } else {
+    set(8, 15 + by, t.dark);
+    set(11, 15 + by, t.dark);
+  }
+  rect(6, 23 + by, 7, 23 + by, t.main);
+  rect(12, 23 + by, 13, 23 + by, t.main);
+
   // arms
   if (frame === 3) {
     rect(4, 5, 4, 13, skin);
@@ -107,6 +127,13 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     rect(9, 9 + hy, 9, 10 + hy, INK);
     rect(12, 9 + hy, 12, 10 + hy, INK);
     rect(10, 12 + hy, 11, 12 + hy, skinD);
+    // Tiny highlights make the face read clearly at game scale.
+    set(8, 8 + hy, skinD);
+    set(13, 8 + hy, skinD);
+    set(8, 11 + hy, skin);
+    set(13, 11 + hy, skin);
+    set(10, 11 + hy, INK);
+    set(11, 11 + hy, INK);
   }
   const H = (x0: number, y0: number, x1: number, y1: number, c = hair) => rect(x0, y0 + hy, x1, y1 + hy, c);
   const short = () => {
@@ -173,6 +200,21 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
       short();
       H(5, 6, 14, 6, "#ffffff");
   }
+  // Pixel highlights on the hair and footwear add depth without softening edges.
+  if (!backView) {
+    set(6, 4 + hy, hairD);
+    set(7, 4 + hy, hairD);
+    set(12, 4 + hy, hairD);
+  }
+  // Shoe soles and small sock bands make the feet more readable.
+  for (const x of [7, 8, 9, 11, 12, 13]) {
+    if (g[29]?.[x]) set(x, 30, "#c8c4bd");
+  }
+  if (frame !== 1 && frame !== 2) {
+    set(7, 26, "#f0d7b6");
+    set(12, 26, "#f0d7b6");
+  }
+
   // outline
   const out: Grid = g.map((r) => r.slice());
   for (let y = 0; y < SH; y++) {
