@@ -17,7 +17,7 @@ interface Spark {
 }
 
 const FONT = '"Press Start 2P", monospace';
-const SPRITE_PIXEL_SIZE = 2; // each character and ball pixel occupies 2 world pixels
+const SPRITE_PIXEL_SIZE = 1.4; // smaller characters fit the court while retaining crisp pixel art
 
 export class Renderer {
   private court = makeCourt();
