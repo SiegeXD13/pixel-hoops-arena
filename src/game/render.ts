@@ -141,9 +141,12 @@ export class Renderer {
     // shadows
     for (const p of g.players) {
       const [mx, my] = map(p.x, p.y);
-      const w = Math.max(6, 12 - Math.round(p.z / 5));
-      px(Math.round(mx) - w / 2, Math.round(my) - 1, w, 3, "rgba(0,0,0,0.28)");
-      px(Math.round(mx) - w / 2 + 1, Math.round(my) - 2, w - 2, 5, "rgba(0,0,0,0.18)");
+      const w = Math.max(7, 15 - Math.round(p.z / 4));
+      px(Math.round(mx) - w / 2 - 1, Math.round(my), w + 2, 3, "rgba(0,0,0,0.22)");
+      px(Math.round(mx) - w / 2 + 1, Math.round(my) - 1, w - 2, 2, "rgba(0,0,0,0.34)");
+      if (p.z < 2) {
+        px(Math.round(mx) - 5, Math.round(my) + 2, 10, 1, p.team === 0 ? "rgba(255,65,91,0.25)" : "rgba(67,151,255,0.25)");
+      }
     }
     {
       const [mx, my] = map(b.x, b.y);
@@ -182,7 +185,7 @@ export class Renderer {
         const spin = b.state === "held" ? 0 : Math.floor(this.time * 12) % 2;
         const img = this.balls[spin] ?? this.balls[0]!;
         // A basketball should be compact beside the players, not half their height.
-        ctx.drawImage(img, (Math.round(mx) - 5 - cx) * s, (Math.round(my - b.z) - 13 - cy) * s, 10 * s, 10 * s);
+        ctx.drawImage(img, (Math.round(mx) - 4 - cx) * s, (Math.round(my - b.z) - 12 - cy) * s, 8 * s, 8 * s);
         continue;
       }
       const p = it.p;
