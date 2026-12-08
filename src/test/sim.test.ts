@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HOOP_X, L, W, isThree, newGame, shotChance, step } from "@/game/sim";
+import { HOOP_X, L, R3, W, isThree, newGame, shotChance, shotTimingZones, step } from "@/game/sim";
 
 describe("basketball rules", () => {
   it("counts shots from beyond the arc or the corners as threes", () => {
@@ -11,10 +11,20 @@ describe("basketball rules", () => {
     expect(isThree(1, HOOP_X + 150, W / 2)).toBe(true);
   });
 
-  it("rewards good timing and open looks", () => {
-    expect(shotChance(150, true, 1, 60)).toBeGreaterThan(shotChance(150, true, 0.3, 60));
-    expect(shotChance(60, false, 0.7, 60)).toBeGreaterThan(shotChance(60, false, 0.7, 5));
-    expect(shotChance(20, false, 1, 60)).toBeLessThanOrEqual(0.96);
+  it("uses guaranteed green, 30% yellow, and guaranteed red timing", () => {
+    const zones = shotTimingZones(100);
+    expect(shotChance(100, false, (zones.greenStart + zones.greenEnd) / 2, 60)).toBe(1);
+    const yellowCharge = zones.greenEnd + (zones.yellowEnd - zones.greenEnd) / 2;
+    expect(shotChance(100, false, yellowCharge, 60)).toBe(0.3);
+    expect(shotChance(100, false, 0.2, 60)).toBe(0);
+  });
+
+  it("removes the green window and tightens yellow on very deep shots", () => {
+    const zones = shotTimingZones(R3 + 40);
+    expect(zones.greenStart).toBe(zones.greenEnd);
+    expect(zones.yellowEnd - zones.yellowStart).toBeLessThan(0.06);
+    expect(shotChance(R3 + 40, true, 0.78, 60)).toBe(0.3);
+    expect(shotChance(R3 + 40, true, 0.4, 60)).toBe(0);
   });
 
   it("plays a full bot game to the final buzzer with both teams scoring", () => {
