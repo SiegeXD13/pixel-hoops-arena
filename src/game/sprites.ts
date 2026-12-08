@@ -162,12 +162,12 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   rect(12, 19 + bob, 13, 21 + bob, trim);
 
   // Bold 23 jersey number, matching the reference team's kit.
-  const numberRows = ["1100110", "0100010", "1100110", "0100010", "1100110"];
+  const numberRows = ["1110111", "0010001", "1110111", "1000001", "1110111"];
   for (let row = 0; row < numberRows.length; row++) {
     for (let col = 0; col < numberRows[row]!.length; col++) {
       if (numberRows[row]![col] !== "1") continue;
-      set(7 + col, 14 + row + bob + 1, dark);
-      set(7 + col, 14 + row + bob, "#fff8e9");
+      set(6 + col, 14 + row + bob + 1, dark);
+      set(6 + col, 14 + row + bob, "#fff8e9");
     }
   }
   // Wristbands and bright sneaker accents.
