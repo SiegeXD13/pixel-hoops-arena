@@ -351,45 +351,39 @@ export function makeCourt(): HTMLCanvasElement {
     arc(mir, KEY_LEN, mid, 28, -Math.PI / 2, Math.PI / 2);
     arc(mir, KEY_LEN, mid, 28, Math.PI / 2, (3 * Math.PI) / 2, LINE, true);
     arc(mir, HOOP_X, mid, 22, -Math.PI / 2, Math.PI / 2);
-    // Hoop support: a single upright steel post with a rounded forward bend
-    // that reaches behind the backboard. The base sits visibly on the floor.
-    const postX = HOOP_X - 25;
-    R(mir, postX - 5, mid + 7, 15, 3, "#171923", 0);
-    R(mir, postX - 3, mid + 7, 11, 1, "#666b76", 0);
-    // Straight vertical column.
-    R(mir, postX, mid - 25, 5, 33, "#252832", 0);
-    R(mir, postX + 1, mid - 24, 2, 30, "#626976", 0);
-    R(mir, postX + 3, mid - 24, 1, 30, "#343a46", 0);
-    // Rounded elbow: the upright curves forward into a short horizontal arm.
-    R(mir, postX + 3, mid - 29, 5, 5, "#252832", 0);
-    R(mir, postX + 6, mid - 28, 4, 4, "#252832", 0);
-    R(mir, postX + 9, mid - 27, 4, 3, "#252832", 0);
-    R(mir, postX + 4, mid - 28, 2, 3, "#737b88", 0);
-    R(mir, postX + 8, mid - 27, 3, 1, "#737b88", 0);
-    R(mir, postX + 11, mid - 26, HOOP_X - (postX + 11) - 9, 3, "#252832", 0);
-    R(mir, postX + 12, mid - 26, HOOP_X - (postX + 12) - 10, 1, "#737b88", 0);
-    // board has a dark side edge and a bright front face, tilted in perspective
-    R(mir, HOOP_X - 13, mid - 20, 5, 39, "#252832", 0);
-    R(mir, HOOP_X - 16, mid - 22, 3, 39, "#aeb7c5", 0);
-    R(mir, HOOP_X - 16, mid - 22, 1, 36, "#f5f2e9", 0);
-    R(mir, HOOP_X - 15, mid - 19, 1, 30, "#d5d9df", 0);
-    R(mir, HOOP_X - 15, mid - 5, 1, 12, "#f0642c", 0);
-    // rim: far half is darker; near half is bright and slightly wider
-    for (let a = 0; a < Math.PI * 2; a += 0.18) {
-      const x = Math.round(HOOP_X + Math.cos(a) * 8);
-      const y = Math.round(mid + Math.sin(a) * 4);
-      const front = Math.sin(a) > 0;
-      R(mir, x, y, front ? 2 : 1, front ? 2 : 1, front ? "#ff8a43" : "#a94320", 0);
+    // Compact, court-aligned hoop assembly. The support sits behind the
+    // backboard; the board, rim and net share the same small pixel-art scale.
+    const postX = HOOP_X - 22;
+    R(mir, postX - 4, mid - 5, 12, 10, "#171923", 0);
+    R(mir, postX - 3, mid - 4, 10, 8, "#343b49", 0);
+    R(mir, postX - 2, mid - 3, 8, 6, "#697384", 0);
+    // Short upright and curved arm, kept narrow so they don't dominate the court.
+    R(mir, postX, mid - 3, 4, 7, "#252832", 0);
+    R(mir, postX + 1, mid - 2, 2, 5, "#8993a2", 0);
+    R(mir, postX + 2, mid - 7, 4, 5, "#252832", 0);
+    R(mir, postX + 4, mid - 9, 5, 4, "#252832", 0);
+    R(mir, postX + 8, mid - 9, HOOP_X - postX - 16, 3, "#252832", 0);
+    R(mir, postX + 9, mid - 8, HOOP_X - postX - 17, 1, "#8993a2", 0);
+    // Backboard is a slim, bright panel across the width of the court.
+    R(mir, HOOP_X - 8, mid - 15, 5, 30, "#202633", 0);
+    R(mir, HOOP_X - 7, mid - 14, 3, 28, "#aeb9c9", 0);
+    R(mir, HOOP_X - 6, mid - 13, 1, 25, "#f5f2e9", 0);
+    R(mir, HOOP_X - 6, mid - 4, 1, 8, "#f0642c", 0);
+    // Small oval rim with a dark rear edge and bright near edge.
+    for (let a = 0; a < Math.PI * 2; a += 0.22) {
+      const x = Math.round(HOOP_X + Math.cos(a) * 7);
+      const y = Math.round(mid + Math.sin(a) * 3);
+      R(mir, x, y, 1, 1, Math.sin(a) > 0 ? "#ff9a50" : "#a94320", 0);
     }
-    // angled net strands taper down from the rim
-    for (let strand = -3; strand <= 3; strand++) {
-      for (let step = 0; step < 5; step++) {
-        const x = HOOP_X + strand * (1 - step * 0.09);
+    R(mir, HOOP_X - 5, mid - 1, 10, 1, "#ffd09a", 0);
+    // Short tapered net, subtle enough to read as part of the hoop.
+    for (let strand = -2; strand <= 2; strand++) {
+      for (let step = 0; step < 4; step++) {
+        const x = HOOP_X + Math.round(strand * (1 - step * 0.12));
         const y = mid + 3 + step * 2;
-        R(mir, Math.round(x + step * 0.15), Math.round(y), 1, 1, step % 2 ? "#d9e0e8" : "#f4f0e5", 0);
+        R(mir, x, y, 1, 1, step % 2 ? "#d9e0e8" : "#f4f0e5", 0);
       }
     }
-    R(mir, HOOP_X - 1, mid + 11, 3, 1, "#aeb7c5", 0);
   }
   R(false, 0, 0, L, 2, LINE);
   R(false, 0, W - 2, L, 2, LINE);
