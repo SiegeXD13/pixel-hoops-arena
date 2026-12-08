@@ -224,6 +224,49 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     set(12, 26, "#f0d7b6");
   }
 
+  // Fine-pixel pass: tiny highlights and fabric details use the extra resolution.
+  const fp = (x: number, y: number, color: string) => {
+    const row = g[y];
+    if (row && x >= 0 && x < SW * PIXEL_SCALE) row[x] = color;
+  };
+  const fr = (x0: number, y0: number, x1: number, y1: number, color: string) => {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) fp(x, y, color);
+  };
+  // Eyes, ears and cheek highlights.
+  if (!backView) {
+    fp(17, 18 + hy * 2, "#120f18");
+    fp(24, 18 + hy * 2, "#120f18");
+    fp(16, 17 + hy * 2, "#ffffff");
+    fp(23, 17 + hy * 2, "#ffffff");
+    fp(11, 22 + hy * 2, skinD);
+    fp(28, 22 + hy * 2, skinD);
+  }
+  // Hair shine gives each hairstyle more depth.
+  fr(12, 5 + hy * 2, 15, 5 + hy * 2, hairD);
+  fp(19, 3 + hy * 2, hairD);
+  fp(25, 7 + hy * 2, hairD);
+  // Jersey stitching, collar seams and a small chest number.
+  fr(15, 29 + by * 2, 24, 29 + by * 2, "#f5e8ce");
+  fp(14, 33 + by * 2, t.dark);
+  fp(25, 33 + by * 2, t.dark);
+  fp(17, 35 + by * 2, "#ffffff");
+  fp(18, 35 + by * 2, "#ffffff");
+  fp(17, 36 + by * 2, "#ffffff");
+  fp(18, 37 + by * 2, "#ffffff");
+  fp(17, 38 + by * 2, "#ffffff");
+  fp(18, 38 + by * 2, "#ffffff");
+  // Shorts piping, knee shading, sock bands and shoe laces.
+  fr(13, 44 + by * 2, 14, 45 + by * 2, t.main);
+  fr(25, 44 + by * 2, 26, 45 + by * 2, t.main);
+  fp(15, 51, skinD);
+  fp(24, 51, skinD);
+  fr(14, 55, 17, 55, "#ffffff");
+  fr(23, 55, 26, 55, "#ffffff");
+  fp(15, 59, "#b8b5b0");
+  fp(16, 58, "#b8b5b0");
+  fp(24, 58, "#b8b5b0");
+  fp(25, 59, "#b8b5b0");
+
   // outline
   const out: Grid = g.map((r) => r.slice());
   for (let y = 0; y < SH * PIXEL_SCALE; y++) {
