@@ -4,7 +4,7 @@ import { CORNER, HOOP_X, KEY_LEN, KEY_W, L, R3, W, mulberry } from "./sim";
 export const INK = "#1b1524";
 export const SW = 20; // logical sprite width in world pixels
 export const SH = 32; // logical sprite height in world pixels
-const PIXEL_SCALE = 2; // twice the native pixel resolution for finer character art
+const PIXEL_SCALE = 1; // compact native pixel-art characters
 export const M = 48; // asphalt margin around the court
 
 interface Look {
@@ -13,19 +13,22 @@ interface Look {
   hair: string;
   hairD: string;
   style: number;
+  kitMain: string;
+  kitDark: string;
+  kitAccent: string;
 }
 
 const LOOKS: Look[] = [
-  { skin: "#e8b88a", skinD: "#c9925f", hair: "#8a4b2a", hairD: "#6b3518", style: 2 },
-  { skin: "#f0c9a0", skinD: "#d3a276", hair: "#f2d16b", hairD: "#cfa63c", style: 3 },
-  { skin: "#7a4a2e", skinD: "#5f3620", hair: "#1d1a22", hairD: "#2d2833", style: 1 },
-  { skin: "#8d5a3a", skinD: "#6e4228", hair: "#e2542a", hairD: "#b53a18", style: 6 },
-  { skin: "#5e3a26", skinD: "#472a1a", hair: "#17151c", hairD: "#2a2630", style: 5 },
-  { skin: "#6b4029", skinD: "#54301d", hair: "#3a78e0", hairD: "#2456b0", style: 4 },
-  { skin: "#c98d5e", skinD: "#a96f44", hair: "#3b2a22", hairD: "#2a1c16", style: 0 },
-  { skin: "#5a3824", skinD: "#442818", hair: "#1a171d", hairD: "#2c2732", style: 5 },
-  { skin: "#eec39a", skinD: "#cf9f74", hair: "#22202a", hairD: "#15131a", style: 7 },
-  { skin: "#8a5636", skinD: "#6c4026", hair: "#5a2d1c", hairD: "#472214", style: 1 },
+  { skin: "#e8b88a", skinD: "#c9925f", hair: "#8a4b2a", hairD: "#6b3518", style: 2, kitMain: "#d83a3a", kitDark: "#922727", kitAccent: "#ffd166" },
+  { skin: "#f0c9a0", skinD: "#d3a276", hair: "#f2d16b", hairD: "#cfa63c", style: 3, kitMain: "#2775d8", kitDark: "#174783", kitAccent: "#f4e7c2" },
+  { skin: "#7a4a2e", skinD: "#5f3620", hair: "#1d1a22", hairD: "#2d2833", style: 1, kitMain: "#23a58b", kitDark: "#126653", kitAccent: "#f4d35e" },
+  { skin: "#8d5a3a", skinD: "#6e4228", hair: "#e2542a", hairD: "#b53a18", style: 6, kitMain: "#793fc2", kitDark: "#482477", kitAccent: "#ffca6a" },
+  { skin: "#5e3a26", skinD: "#472a1a", hair: "#17151c", hairD: "#2a2630", style: 5, kitMain: "#e0a52e", kitDark: "#946519", kitAccent: "#fff0c2" },
+  { skin: "#6b4029", skinD: "#54301d", hair: "#3a78e0", hairD: "#2456b0", style: 4, kitMain: "#e45b87", kitDark: "#963657", kitAccent: "#ffe0ed" },
+  { skin: "#c98d5e", skinD: "#a96f44", hair: "#3b2a22", hairD: "#2a1c16", style: 0, kitMain: "#2993c7", kitDark: "#175675", kitAccent: "#e9f5ff" },
+  { skin: "#5a3824", skinD: "#442818", hair: "#1a171d", hairD: "#2c2732", style: 8, kitMain: "#79a83b", kitDark: "#466323", kitAccent: "#f5e9a6" },
+  { skin: "#eec39a", skinD: "#cf9f74", hair: "#22202a", hairD: "#15131a", style: 9, kitMain: "#db7130", kitDark: "#91451f", kitAccent: "#fff0d6" },
+  { skin: "#8a5636", skinD: "#6c4026", hair: "#5a2d1c", hairD: "#472214", style: 7, kitMain: "#5265c9", kitDark: "#303b80", kitAccent: "#e6e9ff" },
 ];
 
 const TEAM = [
@@ -52,8 +55,9 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   const rect = (x0: number, y0: number, x1: number, y1: number, c: string) => {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c);
   };
-  const t = TEAM[team] ?? TEAM[0]!;
-  const { skin, skinD, hair, hairD } = look;
+  const teamColor = TEAM[team] ?? TEAM[0]!;
+  const t = { main: kitMain, dark: kitDark };
+  const { skin, skinD, hair, hairD, kitMain, kitDark, kitAccent } = look;
   const shoe = "#f1eee6";
   const by = frame === 1 || frame === 2 ? -1 : 0;
 
@@ -91,23 +95,23 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   }
 
   // Extra uniform detail: collar, side piping, jersey number and shorts trim.
-  set(9, 14 + by, "#f5e8ce");
-  set(10, 14 + by, "#f5e8ce");
+  set(9, 14 + by, kitAccent);
+  set(10, 14 + by, kitAccent);
   set(7, 16 + by, t.dark);
   set(7, 19 + by, t.dark);
   set(12, 16 + by, t.dark);
   set(12, 19 + by, t.dark);
   if (!backView) {
-    set(9, 17 + by, "#f5e8ce");
-    set(10, 17 + by, "#f5e8ce");
+    set(9, 17 + by, kitAccent);
+    set(10, 17 + by, kitAccent);
     set(8, 22 + by, t.main);
     set(11, 22 + by, t.main);
   } else {
     set(8, 15 + by, t.dark);
     set(11, 15 + by, t.dark);
   }
-  rect(6, 23 + by, 7, 23 + by, t.main);
-  rect(12, 23 + by, 13, 23 + by, t.main);
+  rect(6, 23 + by, 7, 23 + by, teamColor.main);
+  rect(12, 23 + by, 13, 23 + by, teamColor.main);
 
   // arms
   if (frame === 3) {
@@ -205,6 +209,20 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
       H(9, 0, 10, 2, hairD);
       H(4, 5, 4, 8);
       break;
+    case 8:
+      H(5, 3, 14, 6);
+      H(6, 1, 13, 3);
+      H(5, 4, 5, 8);
+      H(14, 4, 14, 8);
+      H(9, 2, 12, 2, hairD);
+      break;
+    case 9:
+      H(5, 2, 14, 6);
+      H(4, 4, 5, 10);
+      H(14, 4, 15, 10);
+      H(6, 1, 8, 2, hairD);
+      H(11, 1, 13, 2, hairD);
+      break;
     default:
       short();
       H(5, 6, 14, 6, "#ffffff");
@@ -223,49 +241,6 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     set(7, 26, "#f0d7b6");
     set(12, 26, "#f0d7b6");
   }
-
-  // Fine-pixel pass: tiny highlights and fabric details use the extra resolution.
-  const fp = (x: number, y: number, color: string) => {
-    const row = g[y];
-    if (row && x >= 0 && x < SW * PIXEL_SCALE) row[x] = color;
-  };
-  const fr = (x0: number, y0: number, x1: number, y1: number, color: string) => {
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) fp(x, y, color);
-  };
-  // Eyes, ears and cheek highlights.
-  if (!backView) {
-    fp(17, 18 + hy * 2, "#120f18");
-    fp(24, 18 + hy * 2, "#120f18");
-    fp(16, 17 + hy * 2, "#ffffff");
-    fp(23, 17 + hy * 2, "#ffffff");
-    fp(11, 22 + hy * 2, skinD);
-    fp(28, 22 + hy * 2, skinD);
-  }
-  // Hair shine gives each hairstyle more depth.
-  fr(12, 5 + hy * 2, 15, 5 + hy * 2, hairD);
-  fp(19, 3 + hy * 2, hairD);
-  fp(25, 7 + hy * 2, hairD);
-  // Jersey stitching, collar seams and a small chest number.
-  fr(15, 29 + by * 2, 24, 29 + by * 2, "#f5e8ce");
-  fp(14, 33 + by * 2, t.dark);
-  fp(25, 33 + by * 2, t.dark);
-  fp(17, 35 + by * 2, "#ffffff");
-  fp(18, 35 + by * 2, "#ffffff");
-  fp(17, 36 + by * 2, "#ffffff");
-  fp(18, 37 + by * 2, "#ffffff");
-  fp(17, 38 + by * 2, "#ffffff");
-  fp(18, 38 + by * 2, "#ffffff");
-  // Shorts piping, knee shading, sock bands and shoe laces.
-  fr(13, 44 + by * 2, 14, 45 + by * 2, t.main);
-  fr(25, 44 + by * 2, 26, 45 + by * 2, t.main);
-  fp(15, 51, skinD);
-  fp(24, 51, skinD);
-  fr(14, 55, 17, 55, "#ffffff");
-  fr(23, 55, 26, 55, "#ffffff");
-  fp(15, 59, "#b8b5b0");
-  fp(16, 58, "#b8b5b0");
-  fp(24, 58, "#b8b5b0");
-  fp(25, 59, "#b8b5b0");
 
   // outline
   const out: Grid = g.map((r) => r.slice());
