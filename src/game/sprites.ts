@@ -384,17 +384,23 @@ export function makeCourt(): HTMLCanvasElement {
     arc(mir, KEY_LEN, mid, 28, -Math.PI / 2, Math.PI / 2);
     arc(mir, KEY_LEN, mid, 28, Math.PI / 2, (3 * Math.PI) / 2, LINE, true);
     arc(mir, HOOP_X, mid, 22, -Math.PI / 2, Math.PI / 2);
-    // Angled 3D hoop assembly: floor-mounted support, depth-shaded backboard,
-    // elliptical rim and a tapered net so the hoop reads as a real structure.
-    R(mir, -32, mid + 5, HOOP_X - 13 + 32, 5, "#171923", 0);
-    R(mir, -32, mid + 5, HOOP_X - 13 + 32, 2, "#41434d", 0);
-    // angled braces from the floor support up to the board
-    for (let i = 0; i < HOOP_X + 18; i++) {
-      const x = -24 + i;
-      const y = Math.round(mid + 5 - (i / (HOOP_X + 18)) * 18);
-      R(mir, x, y, 3, 3, "#252832", 0);
-      if (i % 5 === 0) R(mir, x, y - 1, 2, 1, "#555965", 0);
-    }
+    // Hoop support: a single upright steel post with a rounded forward bend
+    // that reaches behind the backboard. The base sits visibly on the floor.
+    const postX = HOOP_X - 25;
+    R(mir, postX - 5, mid + 7, 15, 3, "#171923", 0);
+    R(mir, postX - 3, mid + 7, 11, 1, "#666b76", 0);
+    // Straight vertical column.
+    R(mir, postX, mid - 25, 5, 33, "#252832", 0);
+    R(mir, postX + 1, mid - 24, 2, 30, "#626976", 0);
+    R(mir, postX + 3, mid - 24, 1, 30, "#343a46", 0);
+    // Rounded elbow: the upright curves forward into a short horizontal arm.
+    R(mir, postX + 3, mid - 29, 5, 5, "#252832", 0);
+    R(mir, postX + 6, mid - 28, 4, 4, "#252832", 0);
+    R(mir, postX + 9, mid - 27, 4, 3, "#252832", 0);
+    R(mir, postX + 4, mid - 28, 2, 3, "#737b88", 0);
+    R(mir, postX + 8, mid - 27, 3, 1, "#737b88", 0);
+    R(mir, postX + 11, mid - 26, HOOP_X - (postX + 11) - 9, 3, "#252832", 0);
+    R(mir, postX + 12, mid - 26, HOOP_X - (postX + 12) - 10, 1, "#737b88", 0);
     // board has a dark side edge and a bright front face, tilted in perspective
     R(mir, HOOP_X - 13, mid - 20, 5, 39, "#252832", 0);
     R(mir, HOOP_X - 16, mid - 22, 3, 39, "#aeb7c5", 0);
