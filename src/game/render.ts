@@ -3,6 +3,8 @@ import { L, RIM_Z, mulberry, type Game, type GameEvent, type Player } from "./si
 import { INK, M, SH, SW, makeBall, makeCourt, makePlayerSprites, rotateCourt } from "./sprites";
 
 
+interface BallTrailPoint { x: number; y: number; z: number; life: number; }
+
 interface Spark {
   x: number;
   y: number;
@@ -24,6 +26,7 @@ export class Renderer {
   private balls = [makeBall(0), makeBall(1)];
   private flips: boolean[] = [];
   private sparks: Spark[] = [];
+  private ballTrail: BallTrailPoint[] = [];
   private bolts: { x: number; y: number; t: number }[] = [];
   private shake = 0;
   private flash = 0;
@@ -100,6 +103,20 @@ export class Renderer {
       ctx.fillStyle = col;
       ctx.fillRect((x - cx) * s, (y - cy) * s, w * s, h * s);
     };
+
+    // A short pixel trail gives fast passes and shots a sense of speed.
+    if (b.state === "shot" || b.state === "pass" || b.state === "loose") {
+      this.ballTrail.unshift({ x: b.x, y: b.y, z: b.z, life: 1 });
+      if (this.ballTrail.length > 8) this.ballTrail.length = 8;
+    }
+    for (const point of this.ballTrail) point.life -= dt * 2.8;
+    this.ballTrail = this.ballTrail.filter((point) => point.life > 0);
+    for (let i = this.ballTrail.length - 1; i >= 0; i--) {
+      const point = this.ballTrail[i]!;
+      const [tx, ty] = map(point.x, point.y);
+      const alpha = Math.max(0, point.life) * 0.28;
+      px(Math.round(tx) - 2, Math.round(ty - point.z) - 2, 4, 4, `rgba(255,190,106,${alpha})`);
+    }
 
     // shadows
     for (const p of g.players) {
@@ -266,6 +283,13 @@ export class Renderer {
       ctx.fillStyle = INK;
       ctx.fillText(p.bubble, (X + 4 - cx) * s, (Y + 3 - cy) * s);
     }
+
+    // Soft edge falloff frames the action while keeping the pixel-art court crisp.
+    const vignette = ctx.createRadialGradient(vw / 2, vh / 2, Math.min(vw, vh) * 0.2, vw / 2, vh / 2, Math.max(vw, vh) * 0.72);
+    vignette.addColorStop(0, "rgba(5,8,18,0)");
+    vignette.addColorStop(1, "rgba(5,8,18,0.34)");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, vw, vh);
 
     if (this.flash > 0) {
       ctx.fillStyle = `rgba(200,235,255,${this.flash})`;
