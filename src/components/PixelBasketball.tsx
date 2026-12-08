@@ -356,7 +356,7 @@ export function PixelBasketball() {
               BASKETBALL
             </span>
           </h1>
-          <p className="text-center text-[10px] leading-relaxed text-cream">5 v 5 STREETBALL VS BOTS</p>
+          <p className="text-center text-[10px] leading-relaxed tracking-widest text-gold">5 V 5 STREETBALL · TAKE THE COURT</p>
           <div className="flex w-full flex-col items-center gap-2">
             <span className="text-[9px] text-muted-foreground">BOT DIFFICULTY</span>
             <div className="grid w-full grid-cols-3 gap-2">
@@ -375,7 +375,8 @@ export function PixelBasketball() {
               ))}
             </div>
           </div>
-          <button type="button" onClick={start} className="pixel-btn w-full bg-primary py-4 text-lg text-primary-foreground">
+          <p className="text-center text-[8px] leading-relaxed text-cream/75">{diff === "easy" ? "CHILL RUN · MORE ROOM TO SHOOT" : diff === "hard" ? "PRO LEVEL · TIGHT DEFENCE" : "BALANCED MATCH · BRING YOUR BEST"}</p>
+          <button type="button" onClick={start} className="pixel-btn menu-play w-full bg-primary py-4 text-lg text-primary-foreground">
             PLAY
           </button>
           <p className="hidden text-center text-[9px] leading-loose text-muted-foreground sm:block">
@@ -419,8 +420,9 @@ export function PixelBasketball() {
           </div>
           <Jersey away />
         </div>
-        <div className={`rounded-b-md bg-ink px-2 pb-1 pt-0.5 text-[8px] ${hud.shot <= 5 ? "text-home" : "text-gold"}`}>
-          {hud.shot}
+        <div className="mt-1 flex flex-col items-center gap-1 rounded-b-md bg-ink px-2 pb-2 pt-1">
+          <span className={`text-[7px] ${hud.shot <= 5 ? "text-home" : "text-gold"}`}>SHOT CLOCK · {hud.shot}</span>
+          <div className="h-1 w-20 overflow-hidden bg-secondary"><div className={`h-full ${hud.shot <= 5 ? "bg-home" : "bg-gold"}`} style={{ width: `${(hud.shot / 20) * 100}%` }} /></div>
         </div>
       </div>
 
