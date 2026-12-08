@@ -66,48 +66,42 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   const shoe = "#fff4df";
   const sole = "#b9c5d5";
 
-  // Legs: wider silhouettes and offset running poses give the characters a chunky arcade shape.
+  // Separate, slimmer legs with a clear gap between them in every running pose.
   if (frame === 1) {
-    rect(6, 22, 9, 27, skinD);
-    rect(6, 27, 10, 28, skin);
-    rect(5, 28, 10, 29, shoe);
-    rect(11, 22, 14, 25, skin);
-    rect(12, 26, 16, 27, skin);
-    rect(13, 27, 17, 29, shoe);
+    rect(7, 22, 9, 26, skinD); rect(6, 26, 8, 28, skin);
+    rect(4, 28, 8, 29, shoe);
+    rect(12, 22, 14, 25, skin); rect(13, 25, 15, 27, skinD);
+    rect(14, 27, 18, 29, shoe);
   } else if (frame === 2) {
-    rect(6, 22, 9, 25, skin);
-    rect(5, 26, 8, 28, skin);
-    rect(4, 28, 9, 29, shoe);
-    rect(11, 22, 14, 27, skinD);
-    rect(11, 28, 15, 29, shoe);
-  } else if (frame === 3) {
-    rect(5, 22, 8, 26, skinD);
-    rect(4, 26, 8, 28, skin);
+    rect(7, 22, 9, 25, skin); rect(5, 25, 7, 28, skinD);
     rect(3, 28, 8, 29, shoe);
-    rect(12, 22, 15, 26, skin);
-    rect(13, 26, 17, 28, skinD);
-    rect(14, 28, 18, 29, shoe);
+    rect(12, 22, 14, 27, skinD); rect(12, 27, 14, 29, skin);
+    rect(11, 29, 15, 30, shoe);
+  } else if (frame === 3) {
+    rect(6, 22, 8, 25, skinD); rect(4, 25, 6, 28, skin);
+    rect(2, 28, 7, 29, shoe);
+    rect(13, 22, 15, 26, skin); rect(14, 26, 16, 28, skinD);
+    rect(15, 28, 19, 29, shoe);
   } else if (frame === 4) {
-    rect(7, 22, 10, 27, skin);
-    rect(7, 27, 11, 29, shoe);
-    rect(10, 22, 13, 25, skinD);
-    rect(11, 25, 15, 27, skin);
-    rect(13, 27, 17, 29, shoe);
+    rect(8, 22, 10, 27, skin); rect(8, 27, 10, 29, skinD);
+    rect(7, 29, 11, 30, shoe);
+    rect(12, 22, 14, 25, skinD); rect(14, 25, 16, 27, skin);
+    rect(15, 27, 19, 29, shoe);
   } else {
-    rect(6, 22 + bob, 9, 27 + bob, skinD);
-    rect(11, 22 + bob, 14, 27 + bob, skin);
-    rect(5, 27 + bob, 10, 29 + bob, shoe);
-    rect(10, 27 + bob, 15, 29 + bob, shoe);
+    rect(7, 22 + bob, 9, 27 + bob, skinD);
+    rect(12, 22 + bob, 14, 27 + bob, skin);
+    rect(5, 27 + bob, 9, 29 + bob, shoe);
+    rect(12, 27 + bob, 16, 29 + bob, shoe);
   }
-  rect(5, 29, 10, 30, sole);
-  rect(10, 29, 15, 30, sole);
+  rect(5, 29, 9, 30, sole);
+  rect(12, 29, 16, 30, sole);
 
-  // Broad shorts with a bright side stripe.
-  rect(5, 19 + bob, 15, 24 + bob, dark);
-  rect(6, 19 + bob, 14, 22 + bob, main);
-  rect(5, 21 + bob, 6, 23 + bob, light);
-  rect(14, 21 + bob, 15, 23 + bob, light);
-  rect(9, 22 + bob, 11, 23 + bob, dark);
+  // Narrow athletic shorts, with small contrasting side panels.
+  rect(6, 19 + bob, 13, 24 + bob, dark);
+  rect(7, 19 + bob, 12, 22 + bob, main);
+  rect(6, 21 + bob, 7, 23 + bob, light);
+  rect(12, 21 + bob, 13, 23 + bob, light);
+  rect(9, 22 + bob, 10, 23 + bob, dark);
 
   // Arms sit outside the jersey to make a readable, broad-shouldered silhouette.
   if (frame === 5) {
@@ -139,12 +133,12 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     rect(14, 16, 16, 20, skin);
   }
 
-  // Neck and oversized head.
-  rect(8, 11 + bob, 11, 14 + bob, skinD);
-  rect(5, 4 + bob, 14, 14 + bob, skinD);
-  rect(6, 4 + bob, 13, 13 + bob, skin);
-  rect(5, 7 + bob, 6, 11 + bob, skin);
-  rect(13, 7 + bob, 14, 11 + bob, skinD);
+  // Smaller head and neck keep the player proportions athletic.
+  rect(9, 11 + bob, 10, 14 + bob, skinD);
+  rect(6, 4 + bob, 13, 13 + bob, skinD);
+  rect(7, 4 + bob, 12, 12 + bob, skin);
+  rect(6, 7 + bob, 7, 10 + bob, skin);
+  rect(12, 7 + bob, 13, 10 + bob, skinD);
   if (!backView) {
     rect(7, 8 + bob, 8, 9 + bob, INK);
     rect(11, 8 + bob, 12, 9 + bob, INK);
@@ -154,26 +148,26 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     rect(8, 12 + bob, 11, 12 + bob, "#7b382e");
   }
 
-  // Jersey body: layered shoulder panels, chest highlight and contrasting side seams.
-  rect(4, 13 + bob, 15, 21 + bob, dark);
-  rect(5, 13 + bob, 14, 20 + bob, main);
-  rect(6, 14 + bob, 13, 19 + bob, light);
-  rect(7, 14 + bob, 12, 19 + bob, main);
-  rect(4, 14 + bob, 5, 19 + bob, dark);
-  rect(14, 14 + bob, 15, 19 + bob, dark);
-  rect(5, 13 + bob, 7, 14 + bob, light);
-  rect(12, 13 + bob, 14, 14 + bob, light);
-  rect(8, 13 + bob, 11, 14 + bob, trim);
-  rect(4, 19 + bob, 5, 21 + bob, trim);
-  rect(14, 19 + bob, 15, 21 + bob, trim);
+  // Fitted jersey: narrower shoulders, shaped waist and bright team piping.
+  rect(6, 13 + bob, 13, 21 + bob, dark);
+  rect(7, 13 + bob, 12, 20 + bob, main);
+  rect(8, 14 + bob, 11, 19 + bob, light);
+  rect(8, 14 + bob, 11, 19 + bob, main);
+  rect(6, 14 + bob, 7, 19 + bob, dark);
+  rect(12, 14 + bob, 13, 19 + bob, dark);
+  rect(7, 13 + bob, 8, 14 + bob, light);
+  rect(11, 13 + bob, 12, 14 + bob, light);
+  rect(9, 13 + bob, 10, 14 + bob, trim);
+  rect(6, 19 + bob, 7, 21 + bob, trim);
+  rect(12, 19 + bob, 13, 21 + bob, trim);
 
   // Bold 23 jersey number, matching the reference team's kit.
-  const numberRows = ["1110111", "0010001", "1110111", "1000001", "1110111"];
+  const numberRows = ["1100110", "0100010", "1100110", "0100010", "1100110"];
   for (let row = 0; row < numberRows.length; row++) {
     for (let col = 0; col < numberRows[row]!.length; col++) {
       if (numberRows[row]![col] !== "1") continue;
-      set(6 + col, 14 + row + bob + 1, dark);
-      set(6 + col, 14 + row + bob, "#fff8e9");
+      set(7 + col, 14 + row + bob + 1, dark);
+      set(7 + col, 14 + row + bob, "#fff8e9");
     }
   }
   // Wristbands and bright sneaker accents.
