@@ -104,6 +104,23 @@ export class Renderer {
       ctx.fillRect((x - cx) * s, (y - cy) * s, w * s, h * s);
     };
 
+    // Subtle animated rim glint and swaying net on both hoops.
+    for (const team of [0, 1] as const) {
+      const hoop = hoopOf(team);
+      const [hx, hy] = map(hoop.x, hoop.y);
+      const sway = Math.sin(this.time * 7 + team * Math.PI) * 1.2;
+      const glint = Math.sin(this.time * 3.2 + team) > 0.35 ? "#ffd09a" : "#ff9a50";
+      px(Math.round(hx) - 5, Math.round(hy) - 1, 10, 1, glint);
+      for (let strand = -2; strand <= 2; strand++) {
+        const offset = Math.round(sway * (strand + 2) * 0.18);
+        for (let step = 0; step < 4; step++) {
+          const nx = Math.round(hx + strand * (1 - step * 0.12) + offset * step * 0.3);
+          const ny = Math.round(hy + 3 + step * 2);
+          px(nx, ny, 1, 1, step % 2 ? "#d9e0e8" : "#fff7e8");
+        }
+      }
+    }
+
     // A short pixel trail gives fast passes and shots a sense of speed.
     if (b.state === "shot" || b.state === "pass" || b.state === "loose") {
       this.ballTrail.unshift({ x: b.x, y: b.y, z: b.z, life: 1 });
@@ -255,10 +272,9 @@ export class Renderer {
         const greenBottom = meterY(zones.greenStart);
         const greenTop = meterY(zones.greenEnd);
         const yellowTop = meterY(zones.yellowEnd);
-        px(bx, yellowBottom, meterW, byy + meterH - yellowBottom, "#ffd43b");
+        if (yellowBottom > greenBottom) px(bx, greenBottom, meterW, yellowBottom - greenBottom, "#ffd43b");
         if (greenBottom > greenTop) px(bx, greenTop, meterW, greenBottom - greenTop, "#39dc68");
-        px(bx, yellowTop, meterW, byy + meterH - yellowTop, "#ef3340");
-        px(bx, yellowTop, meterW, Math.max(1, meterY(zones.yellowEnd - 0.025) - yellowTop), "#ffd43b");
+        if (greenTop > yellowTop) px(bx, yellowTop, meterW, greenTop - yellowTop, "#ffd43b");
         // The moving white tick shows the current charge rising from the bottom.
         const markerY = meterY(me.charge);
         px(bx - 2, markerY - 1, meterW + 4, 3, "#ffffff");
