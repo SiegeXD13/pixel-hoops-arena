@@ -353,9 +353,9 @@ export function makeCourt(): HTMLCanvasElement {
     arc(mir, HOOP_X, mid, 22, -Math.PI / 2, Math.PI / 2);
     // Compact, court-aligned hoop assembly. The support sits behind the
     // backboard; the board, rim and net share the same small pixel-art scale.
-    const H = (x: number, y: number, w: number, h: number, col: string) => {
+    const H = (x: number, y: number, w: number, h: number, col: string, worn = 0) => {
       const scale = 0.88;
-      H( Math.round(HOOP_X + (x - HOOP_X) * scale), Math.round(mid + (y - mid) * scale), Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), col, 0);
+      R(mir, Math.round(HOOP_X + (x - HOOP_X) * scale), Math.round(mid + (y - mid) * scale), Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), col, worn);
     };
     const postX = HOOP_X - 22;
     H( postX - 4, mid - 5, 12, 10, "#171923", 0);
