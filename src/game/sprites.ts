@@ -56,8 +56,8 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c);
   };
   const teamColor = TEAM[team] ?? TEAM[0]!;
-  const t = { main: kitMain, dark: kitDark };
   const { skin, skinD, hair, hairD, kitMain, kitDark, kitAccent } = look;
+  const t = { main: kitMain, dark: kitDark };
   const shoe = "#f1eee6";
   const by = frame === 1 || frame === 2 ? -1 : 0;
 
