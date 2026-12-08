@@ -11,7 +11,6 @@ export const RIM_Z = 34;
 export const HALF_LEN = 120; // seconds per half
 export const SHOT_CLOCK = 20;
 export const CHARGE_TIME = 0.8; // seconds for a full shot meter
-export const PERFECT_Q = 0.85;
 const SPEED = 98; // slightly snappier movement without making controls slippery
 const PR = 7; // player radius
 const DUNK_T = 0.48; // give the jump and finish a little more hang time
