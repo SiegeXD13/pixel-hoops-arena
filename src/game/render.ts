@@ -15,6 +15,7 @@ interface Spark {
 }
 
 const FONT = '"Press Start 2P", monospace';
+const SPRITE_PIXEL_SIZE = 2; // each character and ball pixel occupies 2 world pixels
 
 export class Renderer {
   private court = makeCourt();
@@ -143,7 +144,7 @@ export class Renderer {
         const [mx, my] = map(b.x, b.y);
         const spin = b.state === "held" ? 0 : Math.floor(this.time * 12) % 2;
         const img = this.balls[spin] ?? this.balls[0]!;
-        ctx.drawImage(img, (Math.round(mx) - 4 - cx) * s, (Math.round(my - b.z) - 8 - cy) * s, 8 * s, 8 * s);
+        ctx.drawImage(img, (Math.round(mx) - 8 - cx) * s, (Math.round(my - b.z) - 16 - cy) * s, 16 * s, 16 * s);
         continue;
       }
       const p = it.p;
@@ -157,7 +158,7 @@ export class Renderer {
       const img = this.sprites[p.id]?.[frame * 4 + (backView ? 2 : 0) + (this.flips[p.id] ? 1 : 0)];
       if (!img) continue;
       if (p.stun > 0 && Math.floor(this.time * 20) % 2) ctx.globalAlpha = 0.5;
-      ctx.drawImage(img, (Math.round(mx) - SW / 2 - cx) * s, (Math.round(my - p.z) - SH + 2 - cy) * s, SW * s, SH * s);
+      ctx.drawImage(img, (Math.round(mx) - (SW * SPRITE_PIXEL_SIZE) / 2 - cx) * s, (Math.round(my - p.z) - SH * SPRITE_PIXEL_SIZE + 4 - cy) * s, SW * SPRITE_PIXEL_SIZE * s, SH * SPRITE_PIXEL_SIZE * s);
       ctx.globalAlpha = 1;
     }
 
@@ -214,7 +215,7 @@ export class Renderer {
     if (me && g.phase !== "over") {
       const [mx, my] = map(me.x, me.y);
       const X = Math.round(mx);
-      const Y = Math.round(my - me.z) - SH - 4 + Math.round(Math.sin(this.time * 6));
+      const Y = Math.round(my - me.z) - SH * SPRITE_PIXEL_SIZE - 4 + Math.round(Math.sin(this.time * 6));
       px(X - 4, Y - 5, 9, 5, INK);
       px(X - 2, Y, 5, 2, INK);
       px(X, Y + 2, 1, 1, INK);
@@ -235,7 +236,7 @@ export class Renderer {
     if (hint) {
       const [mx, my] = map(hint.x, hint.y);
       const X = Math.round(mx);
-      const Y = Math.round(my - hint.z) - SH - 2;
+      const Y = Math.round(my - hint.z) - SH * SPRITE_PIXEL_SIZE - 2;
       px(X - 2, Y - 2, 5, 1, "#ffffff");
       px(X - 1, Y - 1, 3, 1, "#ffffff");
       px(X, Y, 1, 1, "#ffffff");
@@ -250,7 +251,7 @@ export class Renderer {
       const tw = Math.ceil(ctx.measureText(p.bubble).width / s);
       const w = tw + 8;
       let X = Math.round(mx) - Math.round(w / 2);
-      const Y = Math.round(my - p.z) - SH - 22;
+      const Y = Math.round(my - p.z) - SH * SPRITE_PIXEL_SIZE - 22;
       X = Math.max(cx + 2, Math.min(cx + viewW - w - 2, X));
       px(X + 1, Y - 1, w - 2, 16, INK);
       px(X, Y, w, 14, INK);
