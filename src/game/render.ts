@@ -181,7 +181,8 @@ export class Renderer {
         const [mx, my] = map(b.x, b.y);
         const spin = b.state === "held" ? 0 : Math.floor(this.time * 12) % 2;
         const img = this.balls[spin] ?? this.balls[0]!;
-        ctx.drawImage(img, (Math.round(mx) - 8 - cx) * s, (Math.round(my - b.z) - 16 - cy) * s, 16 * s, 16 * s);
+        // A basketball should be compact beside the players, not half their height.
+        ctx.drawImage(img, (Math.round(mx) - 5 - cx) * s, (Math.round(my - b.z) - 13 - cy) * s, 10 * s, 10 * s);
         continue;
       }
       const p = it.p;
