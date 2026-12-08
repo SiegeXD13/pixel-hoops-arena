@@ -12,10 +12,10 @@ export const HALF_LEN = 120; // seconds per half
 export const SHOT_CLOCK = 20;
 export const CHARGE_TIME = 0.8; // seconds for a full shot meter
 export const PERFECT_Q = 0.85;
-const SPEED = 92;
+const SPEED = 98; // slightly snappier movement without making controls slippery
 const PR = 7; // player radius
-const DUNK_T = 0.42;
-const DUNK_RANGE = 32;
+const DUNK_T = 0.48; // give the jump and finish a little more hang time
+const DUNK_RANGE = 36;
 
 export type Team = 0 | 1; // 0 = HOME (attacks +x), 1 = AWAY (attacks -x)
 export type DiffName = "easy" | "normal" | "hard";
@@ -462,8 +462,8 @@ function release(g: Game, p: Player) {
   b.ex = h.x + (b.made ? 0 : (g.rng() - 0.5) * 9);
   b.ey = h.y + (b.made ? 0 : (g.rng() - 0.5) * 9);
   b.t = 0;
-  b.dur = 0.5 + d / 280;
-  b.arc = 30 + d * 0.18;
+  b.dur = 0.48 + d / 300;
+  b.arc = 38 + d * 0.2;
   g.events.push({ type: "shot", perfect: b.perfect });
 }
 
@@ -1001,7 +1001,7 @@ export function step(g: Game, dt: number, input: Input | null) {
   } else if (b.state === "pass") {
     const t = pl(g, b.target);
     const d = dist(b, t);
-    const mv = 340 * dt;
+    const mv = 390 * dt;
     if (d <= Math.max(9, mv)) {
       b.lastPasser = b.passer;
       b.lastRecv = t.id;
