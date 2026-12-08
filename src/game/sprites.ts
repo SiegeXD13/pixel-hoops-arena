@@ -149,14 +149,14 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   rect(4, 19 + bob, 5, 21 + bob, trim);
   rect(14, 19 + bob, 15, 21 + bob, trim);
 
-  // Front number / back nameplate in high-contrast blocks.
-  if (backView) {
-    rect(7, 15 + bob, 12, 18 + bob, "#fff5dc");
-    rect(8, 16 + bob, 11, 17 + bob, dark);
-  } else {
-    rect(8, 15 + bob, 11, 17 + bob, "#fff5dc");
-    set(9, 16 + bob, dark);
-    set(10, 16 + bob, dark);
+  // Bold 23 jersey number, matching the reference team's kit.
+  const numberRows = ["1110111", "0010001", "1110111", "1000001", "1110111"];
+  for (let row = 0; row < numberRows.length; row++) {
+    for (let col = 0; col < numberRows[row]!.length; col++) {
+      if (numberRows[row]![col] !== "1") continue;
+      set(6 + col, 14 + row + bob + 1, dark);
+      set(6 + col, 14 + row + bob, "#fff8e9");
+    }
   }
   // Wristbands and bright sneaker accents.
   rect(2, 19 + bob, 4, 20 + bob, trim);
