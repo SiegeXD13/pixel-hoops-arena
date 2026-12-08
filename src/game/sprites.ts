@@ -300,6 +300,66 @@ export function makeCourt(): HTMLCanvasElement {
     }
   }
   ctx.putImageData(img, 0, 0);
+
+  // Neon-lit indoor arena surrounding a polished hardwood court.
+  ctx.fillStyle = "#080d20";
+  ctx.fillRect(0, 0, cw, ch);
+  for (let row = 0; row < 7; row++) {
+    const y = 8 + row * 5;
+    ctx.fillStyle = row % 2 ? "#111d3a" : "#182746";
+    ctx.fillRect(5, y, cw - 10, 3);
+    for (let seat = 0; seat < 74; seat++) {
+      const x = 10 + seat * 8.7;
+      ctx.fillStyle = seat % 2 ? "#174a91" : "#a51f45";
+      ctx.fillRect(Math.round(x), y, 4, 2);
+    }
+  }
+  for (let row = 0; row < 7; row++) {
+    const y = ch - 43 + row * 5;
+    ctx.fillStyle = row % 2 ? "#111d3a" : "#182746";
+    ctx.fillRect(5, y, cw - 10, 3);
+    for (let seat = 0; seat < 74; seat++) {
+      const x = 10 + seat * 8.7;
+      ctx.fillStyle = seat % 2 ? "#174a91" : "#a51f45";
+      ctx.fillRect(Math.round(x), y, 4, 2);
+    }
+  }
+  // Red and blue LED strips frame the arena.
+  ctx.fillStyle = "#ff3158";
+  ctx.fillRect(4, 48, 5, ch - 96);
+  ctx.fillRect(4, 44, cw - 8, 2);
+  ctx.fillRect(4, ch - 46, cw - 8, 2);
+  ctx.fillStyle = "#287dff";
+  ctx.fillRect(cw - 9, 48, 5, ch - 96);
+  for (let i = 0; i < 18; i++) {
+    const x = 18 + i * 35;
+    ctx.fillStyle = i % 2 ? "#2e8bff" : "#ff365d";
+    ctx.fillRect(x, 35, 3, 5);
+    ctx.fillRect(x, ch - 40, 3, 5);
+  }
+
+  // Warm maple floor with alternating plank tones and crisp dark edging.
+  const floorX = M;
+  const floorY = M;
+  const floorW = L;
+  const floorH = W;
+  ctx.fillStyle = "#9c552b";
+  ctx.fillRect(floorX - 5, floorY - 5, floorW + 10, floorH + 10);
+  const plankColors = ["#d99a51", "#e7ad63", "#d18b45", "#e1a45a"];
+  for (let y = 0; y < floorH; y += 12) {
+    ctx.fillStyle = plankColors[Math.floor(y / 12) % plankColors.length]!;
+    ctx.fillRect(floorX, floorY + y, floorW, Math.min(12, floorH - y));
+    ctx.fillStyle = "rgba(105,55,25,0.32)";
+    ctx.fillRect(floorX, floorY + y + 11, floorW, 1);
+    for (let x = (Math.floor(y / 12) % 2) * 28; x < floorW; x += 56) {
+      ctx.fillStyle = "rgba(255,218,153,0.14)";
+      ctx.fillRect(floorX + x, floorY + y + 2, 1, 7);
+    }
+  }
+  ctx.strokeStyle = "rgba(255,224,166,0.22)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(floorX + 2, floorY + 2, floorW - 4, floorH - 4);
+
   ctx.fillStyle = "rgba(18,18,24,0.4)";
   for (let n = 0; n < 9; n++) {
     let x = rnd() * cw;
@@ -334,7 +394,7 @@ export function makeCourt(): HTMLCanvasElement {
   };
   for (const mir of [false, true]) {
     const ky = mid - KEY_W / 2;
-    R(mir, 0, ky, KEY_LEN, KEY_W, GREEN, 0);
+    R(mir, 0, ky, KEY_LEN, KEY_W, mir ? "#244fba" : "#b72d43", 0);
     R(mir, 0, ky, KEY_LEN, KEY_W, "#296e4b", 0.92);
     R(mir, 0, ky, KEY_LEN, 2, LINE);
     R(mir, 0, ky + KEY_W - 2, KEY_LEN, 2, LINE);
@@ -354,7 +414,7 @@ export function makeCourt(): HTMLCanvasElement {
     // Compact, court-aligned hoop assembly. The support sits behind the
     // backboard; the board, rim and net share the same small pixel-art scale.
     const H = (x: number, y: number, w: number, h: number, col: string, worn = 0) => {
-      const scale = 0.88;
+      const scale = 0.94;
       R(mir, Math.round(HOOP_X + (x - HOOP_X) * scale), Math.round(mid + (y - mid) * scale), Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), col, worn);
     };
     const postX = HOOP_X - 22;
