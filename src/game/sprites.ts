@@ -32,8 +32,8 @@ const LOOKS: Look[] = [
 ];
 
 const TEAM = [
-  { main: "#d83a3a", dark: "#a52828" },
-  { main: "#2f6fe0", dark: "#2050b0" },
+  { main: "#ff334f", light: "#ff8290", dark: "#9e1735" },
+  { main: "#247bff", light: "#75c7ff", dark: "#123c9b" },
 ];
 
 type Grid = (string | null)[][];
@@ -57,193 +57,161 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   };
   const teamColor = TEAM[team] ?? TEAM[0]!;
   const { skin, skinD, hair, hairD, kitAccent } = look;
-  // Every player uses their team palette; personal accent details stay varied.
-  const t = { main: teamColor.main, dark: teamColor.dark };
-  const shoe = "#f1eee6";
-  const by = frame === 1 || frame === 2 ? -1 : 0;
+  const light = teamColor.light;
+  const main = teamColor.main;
+  const dark = teamColor.dark;
+  const trim = kitAccent;
+  const run = frame === 1 || frame === 2;
+  const bob = run ? -1 : 0;
+  const shoe = "#fff4df";
+  const sole = "#b9c5d5";
 
-  // legs and shoes
+  // Legs: wider silhouettes and offset running poses give the characters a chunky arcade shape.
   if (frame === 1) {
-    rect(11, 23, 13, 25, skin);
-    rect(13, 26, 15, 27, shoe);
-    rect(6, 23, 7, 27, skin);
-    rect(5, 28, 7, 29, shoe);
+    rect(6, 22, 9, 27, skinD);
+    rect(6, 27, 10, 28, skin);
+    rect(5, 28, 10, 29, shoe);
+    rect(11, 22, 14, 25, skin);
+    rect(12, 26, 16, 27, skin);
+    rect(13, 27, 17, 29, shoe);
   } else if (frame === 2) {
-    rect(8, 23, 9, 27, skin);
-    rect(8, 28, 10, 29, shoe);
-    rect(10, 23, 11, 25, skinD);
-    rect(10, 26, 12, 27, shoe);
-  } else if (frame === 3) {
-    rect(7, 23, 8, 26, skin);
-    rect(11, 23, 12, 26, skin);
-    rect(7, 27, 9, 28, shoe);
-    rect(11, 27, 13, 28, shoe);
+    rect(6, 22, 9, 25, skin);
+    rect(5, 26, 8, 28, skin);
+    rect(4, 28, 9, 29, shoe);
+    rect(11, 22, 14, 27, skinD);
+    rect(11, 28, 15, 29, shoe);
   } else {
-    rect(7, 23, 8, 27, skin);
-    rect(11, 23, 12, 27, skin);
-    rect(7, 28, 9, 29, shoe);
-    rect(11, 28, 13, 29, shoe);
+    rect(6, 22 + bob, 9, 27 + bob, skinD);
+    rect(11, 22 + bob, 14, 27 + bob, skin);
+    rect(5, 27 + bob, 10, 29 + bob, shoe);
+    rect(10, 27 + bob, 15, 29 + bob, shoe);
   }
-  // shorts and jersey
-  rect(7, 21 + by, 12, 23 + by, t.dark);
-  rect(7, 14 + by, 12, 20 + by, t.main);
-  rect(12, 15 + by, 12, 20 + by, t.dark);
-  if (backView) {
-    rect(8, 16 + by, 11, 18 + by, "#ffffff");
-    set(9, 17 + by, t.main);
-  } else {
-    rect(9, 16 + by, 10, 18 + by, "#ffffff");
-  }
+  rect(5, 29, 10, 30, sole);
+  rect(10, 29, 15, 30, sole);
 
-  // Extra uniform detail: collar, side piping, jersey number and shorts trim.
-  set(9, 14 + by, kitAccent);
-  set(10, 14 + by, kitAccent);
-  set(7, 16 + by, t.dark);
-  set(7, 19 + by, t.dark);
-  set(12, 16 + by, t.dark);
-  set(12, 19 + by, t.dark);
-  if (!backView) {
-    set(9, 17 + by, kitAccent);
-    set(10, 17 + by, kitAccent);
-    set(8, 22 + by, t.main);
-    set(11, 22 + by, t.main);
-  } else {
-    set(8, 15 + by, t.dark);
-    set(11, 15 + by, t.dark);
-  }
-  rect(6, 23 + by, 7, 23 + by, teamColor.main);
-  rect(12, 23 + by, 13, 23 + by, teamColor.main);
+  // Broad shorts with a bright side stripe.
+  rect(5, 19 + bob, 15, 24 + bob, dark);
+  rect(6, 19 + bob, 14, 22 + bob, main);
+  rect(5, 21 + bob, 6, 23 + bob, light);
+  rect(14, 21 + bob, 15, 23 + bob, light);
+  rect(9, 22 + bob, 11, 23 + bob, dark);
 
-  // arms
+  // Arms sit outside the jersey to make a readable, broad-shouldered silhouette.
   if (frame === 3) {
-    rect(4, 5, 4, 13, skin);
-    rect(15, 5, 15, 13, skin);
-    rect(5, 14, 6, 14, skin);
-    rect(13, 14, 14, 14, skin);
+    rect(2, 8, 4, 16, skinD);
+    rect(2, 6, 4, 10, skin);
+    rect(15, 6, 17, 10, skin);
+    rect(15, 9, 17, 16, skinD);
+    rect(2, 5, 4, 7, skin);
+    rect(15, 5, 17, 7, skin);
   } else if (frame === 1) {
-    rect(5, 15 + by, 6, 17 + by, skin);
-    rect(13, 15 + by, 14, 17 + by, skin);
-    set(15, 17 + by, skin);
+    rect(2, 14 + bob, 4, 19 + bob, skinD);
+    rect(3, 17 + bob, 5, 20 + bob, skin);
+    rect(15, 13 + bob, 17, 17 + bob, skin);
+    rect(16, 16 + bob, 18, 19 + bob, skinD);
   } else if (frame === 2) {
-    rect(6, 15 + by, 6, 18 + by, skin);
-    rect(13, 15 + by, 13, 18 + by, skinD);
-    set(5, 18 + by, skin);
+    rect(2, 13 + bob, 4, 17 + bob, skin);
+    rect(1, 16 + bob, 4, 20 + bob, skinD);
+    rect(15, 14 + bob, 17, 19 + bob, skinD);
+    rect(14, 18 + bob, 17, 20 + bob, skin);
   } else {
-    rect(6, 15, 6, 19, skin);
-    rect(13, 15, 13, 19, skin);
-  }
-  // head
-  const hy = by;
-  rect(5, 6 + hy, 14, 13 + hy, skin);
-  set(5, 13 + hy, null);
-  set(14, 13 + hy, null);
-  if (!backView) {
-    rect(9, 9 + hy, 9, 10 + hy, INK);
-    rect(12, 9 + hy, 12, 10 + hy, INK);
-    rect(10, 12 + hy, 11, 12 + hy, skinD);
-    // Tiny highlights make the face read clearly at game scale.
-    set(8, 8 + hy, skinD);
-    set(13, 8 + hy, skinD);
-    set(8, 11 + hy, skin);
-    set(13, 11 + hy, skin);
-    set(10, 11 + hy, INK);
-    set(11, 11 + hy, INK);
-  }
-  const H = (x0: number, y0: number, x1: number, y1: number, c = hair) => rect(x0, y0 + hy, x1, y1 + hy, c);
-  const short = () => {
-    H(5, 3, 14, 6);
-    set(5, 3 + hy, null);
-    set(14, 3 + hy, null);
-    H(5, 7, 5, 8);
-  };
-  if (backView && look.style !== 4) H(5, 6, 14, 11);
-  switch (look.style) {
-    case 0:
-      short();
-      break;
-    case 1:
-      H(4, 1, 15, 7);
-      H(3, 3, 16, 6);
-      for (const [x, y] of [[4, 1], [5, 1], [14, 1], [15, 1]] as const) set(x, y + hy, null);
-      H(4, 8, 4, 8);
-      H(15, 8, 15, 8);
-      H(6, 2, 7, 2, hairD);
-      H(11, 3, 12, 3, hairD);
-      break;
-    case 2:
-      short();
-      for (const [x, y] of [[5, 2], [7, 1], [7, 2], [8, 2], [10, 1], [10, 2], [11, 2], [13, 1], [13, 2], [14, 2]] as const)
-        set(x, y + hy, hair);
-      break;
-    case 3:
-      short();
-      H(3, 5, 5, 15);
-      H(3, 9, 3, 15, hairD);
-      H(14, 7, 14, 9);
-      if (backView) H(4, 3, 15, 15);
-      break;
-    case 4:
-      if (backView) H(5, 8, 14, 10, "#1d1a22");
-      H(5, 2, 14, 5);
-      set(5, 2 + hy, null);
-      set(14, 2 + hy, null);
-      H(5, 6, 14, 7, hairD);
-      H(9, 1, 10, 1, "#ffffff");
-      break;
-    case 5:
-      H(5, 2, 14, 6);
-      for (const x of [6, 9, 12]) set(x, 1 + hy, hair);
-      for (let y = 6; y <= 14; y++) {
-        set(4, y + hy, y % 2 ? hair : hairD);
-        set(5, y + hy, y % 2 ? hairD : hair);
-      }
-      for (let y = 7; y <= 11; y++) {
-        set(14, y + hy, y % 2 ? hair : hairD);
-        set(15, y + hy, y % 2 ? hairD : hair);
-      }
-      if (backView) for (let x = 4; x <= 15; x++) for (let y = 6; y <= 13; y++) set(x, y + hy, (x + y) % 2 ? hair : hairD);
-      break;
-    case 6:
-      H(5, 4, 14, 6);
-      H(6, 2, 13, 3);
-      H(7, 0, 12, 1);
-      H(9, 0, 10, 2, hairD);
-      H(4, 5, 4, 8);
-      break;
-    case 8:
-      H(5, 3, 14, 6);
-      H(6, 1, 13, 3);
-      H(5, 4, 5, 8);
-      H(14, 4, 14, 8);
-      H(9, 2, 12, 2, hairD);
-      break;
-    case 9:
-      H(5, 2, 14, 6);
-      H(4, 4, 5, 10);
-      H(14, 4, 15, 10);
-      H(6, 1, 8, 2, hairD);
-      H(11, 1, 13, 2, hairD);
-      break;
-    default:
-      short();
-      H(5, 6, 14, 6, "#ffffff");
-  }
-  // Pixel highlights on the hair and footwear add depth without softening edges.
-  if (!backView) {
-    set(6, 4 + hy, hairD);
-    set(7, 4 + hy, hairD);
-    set(12, 4 + hy, hairD);
-  }
-  // Shoe soles and small sock bands make the feet more readable.
-  for (const x of [7, 8, 9, 11, 12, 13]) {
-    if (g[29]?.[x]) set(x, 30, "#c8c4bd");
-  }
-  if (frame !== 1 && frame !== 2) {
-    set(7, 26, "#f0d7b6");
-    set(12, 26, "#f0d7b6");
+    rect(2, 14, 4, 20, skinD);
+    rect(3, 16, 5, 20, skin);
+    rect(15, 14, 17, 20, skinD);
+    rect(14, 16, 16, 20, skin);
   }
 
-  // outline
+  // Neck and oversized head.
+  rect(8, 11 + bob, 11, 14 + bob, skinD);
+  rect(5, 4 + bob, 14, 14 + bob, skinD);
+  rect(6, 4 + bob, 13, 13 + bob, skin);
+  rect(5, 7 + bob, 6, 11 + bob, skin);
+  rect(13, 7 + bob, 14, 11 + bob, skinD);
+  if (!backView) {
+    rect(7, 8 + bob, 8, 9 + bob, INK);
+    rect(11, 8 + bob, 12, 9 + bob, INK);
+    set(8, 7 + bob, "#ffffff");
+    set(12, 7 + bob, "#ffffff");
+    rect(9, 11 + bob, 10, 11 + bob, skinD);
+    rect(8, 12 + bob, 11, 12 + bob, "#7b382e");
+  }
+
+  // Jersey body: layered shoulder panels, chest highlight and contrasting side seams.
+  rect(4, 13 + bob, 15, 21 + bob, dark);
+  rect(5, 13 + bob, 14, 20 + bob, main);
+  rect(6, 14 + bob, 13, 19 + bob, light);
+  rect(7, 14 + bob, 12, 19 + bob, main);
+  rect(4, 14 + bob, 5, 19 + bob, dark);
+  rect(14, 14 + bob, 15, 19 + bob, dark);
+  rect(5, 13 + bob, 7, 14 + bob, light);
+  rect(12, 13 + bob, 14, 14 + bob, light);
+  rect(8, 13 + bob, 11, 14 + bob, trim);
+  rect(4, 19 + bob, 5, 21 + bob, trim);
+  rect(14, 19 + bob, 15, 21 + bob, trim);
+
+  // Front number / back nameplate in high-contrast blocks.
+  if (backView) {
+    rect(7, 15 + bob, 12, 18 + bob, "#fff5dc");
+    rect(8, 16 + bob, 11, 17 + bob, dark);
+  } else {
+    rect(8, 15 + bob, 11, 17 + bob, "#fff5dc");
+    set(9, 16 + bob, dark);
+    set(10, 16 + bob, dark);
+  }
+  // Wristbands and bright sneaker accents.
+  rect(2, 19 + bob, 4, 20 + bob, trim);
+  rect(15, 19 + bob, 17, 20 + bob, trim);
+  rect(6, 28, 9, 28, light);
+  rect(12, 28, 15, 28, light);
+
+  // Distinct hair silhouettes. All styles have a dark outline and a coloured highlight.
+  const H = (x0: number, y0: number, x1: number, y1: number, c = hair) => rect(x0, y0 + bob, x1, y1 + bob, c);
+  switch (look.style) {
+    case 1: // high curls
+      H(4, 1, 15, 6); H(3, 3, 16, 5);
+      for (const [x, y] of [[5, 1], [7, 0], [9, 1], [11, 0], [13, 1], [15, 2]] as const) set(x, y + bob, hair);
+      H(5, 6, 6, 8, hairD); H(13, 6, 14, 8, hairD); break;
+    case 2: // textured crop
+      H(5, 2, 14, 6); H(6, 1, 8, 2); H(10, 0, 12, 2); H(13, 1, 14, 3);
+      H(5, 6, 6, 7, hairD); break;
+    case 3: // long side-swept
+      H(4, 2, 15, 6); H(3, 4, 5, 13); H(14, 5, 16, 11);
+      H(7, 1, 13, 2, hairD); H(4, 11, 5, 15, hairD); break;
+    case 4: // tied-back / bun
+      H(5, 2, 14, 6); H(8, 0, 11, 2, hairD); H(14, 4, 17, 7);
+      H(5, 6, 6, 8, hairD); break;
+    case 5: // long braids
+      H(5, 2, 14, 6); H(4, 6, 6, 15); H(13, 6, 15, 15);
+      for (let y = 7; y < 15; y += 2) { set(4, y + bob, hairD); set(14, y + bob, hairD); }
+      H(7, 1, 12, 2, hairD); break;
+    case 6: // tall quiff
+      H(5, 3, 14, 6); H(6, 1, 13, 3); H(8, 0, 12, 1, hairD);
+      H(4, 5, 5, 8, hairD); break;
+    case 7: // short waves
+      H(5, 2, 14, 6); H(6, 1, 8, 2, hairD); H(11, 1, 13, 2, hairD);
+      H(5, 6, 6, 8, hairD); H(13, 6, 14, 8, hairD); break;
+    case 8: // rounded afro
+      H(4, 1, 15, 7); H(3, 3, 16, 6);
+      H(5, 7, 6, 9, hairD); H(13, 7, 14, 9, hairD); break;
+    case 9: // middle-part curtains
+      H(5, 1, 14, 6); H(4, 4, 6, 11); H(13, 4, 15, 11);
+      H(8, 2, 9, 5, hairD); H(11, 2, 12, 5, hairD); break;
+    default: // neat fade
+      H(5, 3, 14, 6); H(6, 2, 13, 3, hairD);
+      H(5, 6, 6, 7, hairD); H(13, 6, 14, 7, hairD); break;
+  }
+  if (!backView) {
+    set(6, 4 + bob, hairD);
+    set(7, 3 + bob, hairD);
+    set(12, 4 + bob, hairD);
+  } else {
+    // Back-facing heads show the full hair mass rather than facial features.
+    rect(5, 7 + bob, 14, 12 + bob, hair);
+    set(6, 8 + bob, hairD);
+    set(13, 8 + bob, hairD);
+  }
+
+  // A clean one-pixel silhouette outline around every opaque pixel.
   const out: Grid = g.map((r) => r.slice());
   for (let y = 0; y < SH * PIXEL_SCALE; y++) {
     for (let x = 0; x < SW * PIXEL_SCALE; x++) {
@@ -256,7 +224,6 @@ function buildGrid(look: Look, team: number, frame: number, backView: boolean): 
   }
   return out;
 }
-
 function gridToCanvas(g: Grid, flip: boolean): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = SW * PIXEL_SCALE;
